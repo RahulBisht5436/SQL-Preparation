@@ -111,9 +111,12 @@ The lab executes arbitrary SQL that you type, so it is built to contain it:
   header is not `localhost` (DNS-rebinding protection) and cross-origin or non-JSON `POST`s (CSRF
   protection). The page sends a strict Content-Security-Policy and never renders data as HTML.
 - **Least privilege in the database.** Your queries run as `learner`, a role that owns the practice
-  tables but is *not* a superuser. It can create tables and indexes and change data. It cannot read
-  server files (`pg_read_file`), run programs (`COPY ... TO PROGRAM`), change server settings or create
-  roles. The `postgres` superuser is used only to create that role and to reset the data.
+  tables but is *not* a superuser. It can create tables and indexes and change data. Since Week 05 it
+  can also create its own schemas and install **trusted** extensions such as `btree_gist` and `pg_trgm`
+  (`GRANT CREATE ON DATABASE`); untrusted extensions, such as `pg_stat_statements`, still need a
+  superuser. It cannot read server files (`pg_read_file`), run programs (`COPY ... TO PROGRAM`), change
+  server settings or create roles. The `postgres` superuser is used only to create that role and to
+  reset the data.
 - **Isolation.** Every run uses a fresh connection, so `SET`s, temp tables and open transactions never
   leak between runs. Checks run in a `READ ONLY` transaction that is always rolled back, and through the
   extended query protocol, which accepts exactly one statement.
@@ -132,7 +135,8 @@ The lab executes arbitrary SQL that you type, so it is built to contain it:
 | `.\lab.ps1 up` | `./lab.sh up` | Build and start the database and the lab, wait until ready |
 | `.\lab.ps1 open` | `./lab.sh open` | Open the lab in your browser |
 | `.\lab.ps1 down` | `./lab.sh down` | Stop everything (data is kept) |
-| `.\lab.ps1 reset` | `./lab.sh reset` | Restore the original data (seconds; containers keep running) |
+| `.\lab.ps1 reset` | `./lab.sh reset` | Restore the original data (seconds; containers keep running). Rebuilds the `public` schema only |
+| `.\lab.ps1 bigdata` | `./lab.sh bigdata` | Build or rebuild the Week 06 `perf` schema (3 million rows, about 10 seconds), as the learner |
 | `.\lab.ps1 wipe` | `./lab.sh wipe` | Stop and delete the data volume; the next `up` starts from scratch |
 | `.\lab.ps1 psql` | `./lab.sh psql` | psql shell as `postgres` |
 | `.\lab.ps1 check <file>` | `./lab.sh check <file>` | Grade an answers file |
@@ -218,7 +222,9 @@ passwords. `npm test` runs the unit tests.
 | `password authentication failed` in the lab logs | You changed a password in `.env` after the first start. Run `.\lab.ps1 wipe`, then `up` |
 | `Conflict. The container name "/sql-practice-db" is already in use` | A database container from an older version of this repo is still running. `docker rm -f sql-practice-db`, then `up` |
 | A check fails although your numbers match the README | Did you change the data? The checker compares against the *current* data, and the README assumes the original. **Reset database**, then check again |
-| `relation "..." does not exist` after a reset | A reset removes everything you created. Re-run your `CREATE` statements |
+| `relation "..." does not exist` after a reset | A reset removes everything you created in `public`. Re-run your `CREATE` statements |
+| `relation "perf.orders" does not exist` | The Week 06 dataset is built on demand: `.\lab.ps1 bigdata` |
+| `permission denied for database sql_practice` when creating a schema or extension | Your lab predates Week 05. Run `.\lab.ps1 up` once to rebuild it; the lab grants the privilege when it starts |
 
 ---
 

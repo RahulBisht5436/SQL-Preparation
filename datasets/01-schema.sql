@@ -8,7 +8,7 @@
 -- =============================================================================
 
 DROP TABLE IF EXISTS payments, order_items, orders, products, categories,
-                     customers, employees, departments CASCADE;
+                     customers, employees, departments, legacy_orders CASCADE;
 
 -- -----------------------------------------------------------------------------
 -- HR side: departments and employees (employees has a self-referencing manager)
@@ -100,3 +100,25 @@ CREATE INDEX idx_orders_customer      ON orders (customer_id);
 CREATE INDEX idx_orders_employee      ON orders (employee_id);
 CREATE INDEX idx_order_items_product  ON order_items (product_id);
 CREATE INDEX idx_payments_order       ON payments (order_id);
+
+-- -----------------------------------------------------------------------------
+-- legacy_orders: a flat export from the store's pre-2023 system, one row per order line.
+-- It is deliberately NOT normalised (Week 05 cleans it up). customer_phones can hold several
+-- numbers separated by ';'. Nothing references it, and it references nothing.
+-- -----------------------------------------------------------------------------
+CREATE TABLE legacy_orders (
+    order_ref        VARCHAR(10)    NOT NULL,
+    order_date       DATE           NOT NULL,
+    customer_email   VARCHAR(100)   NOT NULL,
+    customer_name    VARCHAR(100)   NOT NULL,
+    customer_city    VARCHAR(50),
+    customer_phones  VARCHAR(100),
+    sales_rep        VARCHAR(50),                    -- NULL = online order
+    rep_office       VARCHAR(50),
+    product_sku      VARCHAR(20)    NOT NULL,
+    product_name     VARCHAR(100)   NOT NULL,
+    category         VARCHAR(50)    NOT NULL,
+    unit_price       NUMERIC(10,2)  NOT NULL,
+    quantity         INTEGER        NOT NULL,
+    PRIMARY KEY (order_ref, product_sku)
+);

@@ -36,8 +36,8 @@ This starts two containers from the `docker-compose.yml` at the repository root:
 - `sql-practice-db`: PostgreSQL 17 with the `sql_practice` database. On the first start it runs
   `datasets/01-schema.sql` and `datasets/02-seed.sql` automatically.
 - `sql-practice-lab`: the **SQL Lab** at **http://localhost:8080**, a browser SQL editor with every
-  Week 01 and Week 02 exercise task. Its **Check answer** button grades your query against the reference
-  solution and tells you what is wrong without revealing the answer.
+  auto-checked exercise task of the ready weeks. Its **Check answer** button grades your query against
+  the reference solution and tells you what is wrong without revealing the answer.
 
 ![SQL Lab](assets/lab-screenshot.png)
 
@@ -64,6 +64,7 @@ Expected output: `30`.
 | Start | `.\lab.ps1 up` (or `docker compose up -d --build`) |
 | Stop (keeps data) | `.\lab.ps1 down` |
 | Reset to the original data | **Reset database** in the lab, or `.\lab.ps1 reset` |
+| Build the Week 06 large dataset (`perf`, 3 million rows) | `.\lab.ps1 bigdata` |
 | Delete everything and start from scratch | `.\lab.ps1 wipe`, then `.\lab.ps1 up` |
 | Use different ports | Copy `.env.example` to `.env` and set `PG_PORT` / `LAB_PORT` |
 
@@ -93,7 +94,9 @@ psql -U postgres -d sql_practice -f datasets/01-schema.sql
 psql -U postgres -d sql_practice -f datasets/02-seed.sql
 ```
 
-To reset, run the two `-f` commands again; the schema script drops and recreates every table.
+To reset, run the two `-f` commands again; the schema script drops and recreates every table. For
+Week 06, also run `psql -U postgres -d sql_practice -f datasets/03-large-dataset.sql` once (about 10
+seconds; it builds the `perf` schema).
 
 You can still use the lab's checker with a native install, without Docker for the database. See
 "Running the lab without Docker" in [lab/README.md](../lab/README.md#how-it-is-built).

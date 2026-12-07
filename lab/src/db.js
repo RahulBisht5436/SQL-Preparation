@@ -179,8 +179,10 @@ async function ping() {
 function grantStatements(client) {
   const role = client.escapeIdentifier(config.learner.user);
   const db = client.escapeIdentifier(config.db.database);
+  // CREATE on the database lets the learner create its own schemas and *trusted* extensions
+  // (btree_gist, pg_trgm); untrusted extensions still require a superuser.
   return [
-    `GRANT CONNECT, TEMPORARY ON DATABASE ${db} TO ${role}`,
+    `GRANT CONNECT, TEMPORARY, CREATE ON DATABASE ${db} TO ${role}`,
     `GRANT USAGE, CREATE ON SCHEMA public TO ${role}`,
   ];
 }
