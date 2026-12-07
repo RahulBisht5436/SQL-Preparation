@@ -1,0 +1,20 @@
+{
+  "name": "sql-practice-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted SQL lab for the 8-week course: run queries and auto-check exercise answers against a local PostgreSQL.",
+  "license": "MIT",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node src/cli.js check",
+    "selftest": "node src/cli.js selftest",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

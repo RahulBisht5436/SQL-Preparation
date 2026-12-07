@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">SQL Preparation: 8-week roadmap</title>
+  <desc id="desc">Eight weekly modules progressing from SQL foundations to production architecture, grouped into four levels: foundations, intermediate, advanced and senior.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .t { font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .h1 { font-size: 34px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 16px; fill: #cbd5e1; }
+      .wk { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; fill: #0f172a; }
+      .ct { font-size: 18px; font-weight: 700; fill: #f8fafc; }
+      .li { font-size: 13.5px; fill: #e2e8f0; }
+      .badge { font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+      .lg { font-size: 13px; fill: #e2e8f0; }
+      .foot { font-size: 13px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="18" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="40" y="62" class="t h1">SQL Preparation: 8-Week Roadmap</text>
+  <text x="40" y="92" class="t sub">From your first SELECT to senior-level database design, performance and architecture, on one practice database</text>
+
+  <!-- Legend -->
+  <g class="t" transform="translate(40,112)">
+    <rect x="0" y="0" width="14" height="14" rx="3" fill="#22c55e"/><text x="22" y="12" class="lg">Foundations</text>
+    <rect x="130" y="0" width="14" height="14" rx="3" fill="#3b82f6"/><text x="152" y="12" class="lg">Intermediate</text>
+    <rect x="270" y="0" width="14" height="14" rx="3" fill="#a855f7"/><text x="292" y="12" class="lg">Advanced</text>
+    <rect x="390" y="0" width="14" height="14" rx="3" fill="#f97316"/><text x="412" y="12" class="lg">Senior / Architect</text>
+    <rect x="590" y="0" width="56" height="16" rx="8" fill="#22c55e"/><text x="600" y="12" class="badge" fill="#052e16">READY</text>
+    <text x="654" y="12" class="lg">full content</text>
+    <rect x="750" y="0" width="70" height="16" rx="8" fill="#334155" stroke="#64748b"/><text x="759" y="12" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <text x="828" y="12" class="lg">topics and resources planned</text>
+  </g>
+
+  <!-- Row 1 -->
+  <g class="t" filter="url(#shadow)">
+    <!-- Week 1 -->
+    <rect x="40" y="150" width="265" height="250" rx="14" fill="#14532d"/>
+    <rect x="40" y="150" width="265" height="36" rx="14" fill="#22c55e"/>
+    <rect x="40" y="172" width="265" height="14" fill="#22c55e"/>
+    <text x="56" y="174" class="wk">WEEK 01</text>
+    <rect x="225" y="160" width="66" height="18" rx="9" fill="#052e16"/><text x="236" y="173" class="badge" fill="#86efac">READY</text>
+    <text x="56" y="218" class="ct">SQL Foundations</text>
+    <text x="56" y="248" class="li">• SELECT, WHERE, ORDER BY, LIMIT</text>
+    <text x="56" y="272" class="li">• Logical evaluation order</text>
+    <text x="56" y="296" class="li">• NULL and three-valued logic</text>
+    <text x="56" y="320" class="li">• CASE, functions, data types</text>
+    <text x="56" y="344" class="li">• DDL, DML, safe transactions</text>
+    <text x="56" y="380" class="li" fill="#86efac">6 exercises · 14 interview Qs</text>
+
+    <!-- Week 2 -->
+    <rect x="325" y="150" width="265" height="250" rx="14" fill="#14532d"/>
+    <rect x="325" y="150" width="265" height="36" rx="14" fill="#22c55e"/>
+    <rect x="325" y="172" width="265" height="14" fill="#22c55e"/>
+    <text x="341" y="174" class="wk">WEEK 02</text>
+    <rect x="510" y="160" width="66" height="18" rx="9" fill="#052e16"/><text x="521" y="173" class="badge" fill="#86efac">READY</text>
+    <text x="341" y="218" class="ct">Aggregations &amp; Joins</text>
+    <text x="341" y="248" class="li">• COUNT, SUM, AVG, FILTER</text>
+    <text x="341" y="272" class="li">• GROUP BY and HAVING</text>
+    <text x="341" y="296" class="li">• Inner, outer, self, cross joins</text>
+    <text x="341" y="320" class="li">• Anti-joins, ON vs WHERE</text>
+    <text x="341" y="344" class="li">• Grain and the fan-out trap</text>
+    <text x="341" y="380" class="li" fill="#86efac">6 exercises · 11 interview Qs</text>
+
+    <!-- Week 3 -->
+    <rect x="610" y="150" width="265" height="250" rx="14" fill="#1e3a8a"/>
+    <rect x="610" y="150" width="265" height="36" rx="14" fill="#3b82f6"/>
+    <rect x="610" y="172" width="265" height="14" fill="#3b82f6"/>
+    <text x="626" y="174" class="wk">WEEK 03</text>
+    <rect x="785" y="160" width="76" height="18" rx="9" fill="#1e293b"/><text x="795" y="173" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <text x="626" y="218" class="ct">Subqueries &amp; CTEs</text>
+    <text x="626" y="248" class="li">• Scalar, correlated subqueries</text>
+    <text x="626" y="272" class="li">• EXISTS vs IN, NOT IN trap</text>
+    <text x="626" y="296" class="li">• CTEs as named steps</text>
+    <text x="626" y="320" class="li">• Recursive CTEs, hierarchies</text>
+    <text x="626" y="344" class="li">• UNION, INTERSECT, EXCEPT</text>
+    <text x="626" y="380" class="li" fill="#93c5fd">7 exercises planned</text>
+
+    <!-- Week 4 -->
+    <rect x="895" y="150" width="265" height="250" rx="14" fill="#1e3a8a"/>
+    <rect x="895" y="150" width="265" height="36" rx="14" fill="#3b82f6"/>
+    <rect x="895" y="172" width="265" height="14" fill="#3b82f6"/>
+    <text x="911" y="174" class="wk">WEEK 04</text>
+    <rect x="1070" y="160" width="76" height="18" rx="9" fill="#1e293b"/><text x="1080" y="173" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <text x="911" y="218" class="ct">Window Functions</text>
+    <text x="911" y="248" class="li">• OVER, PARTITION BY, frames</text>
+    <text x="911" y="272" class="li">• ROW_NUMBER, RANK, LAG/LEAD</text>
+    <text x="911" y="296" class="li">• Running totals, moving avgs</text>
+    <text x="911" y="320" class="li">• Gaps and islands, top-N</text>
+    <text x="911" y="344" class="li">• Pivots, ROLLUP, CUBE</text>
+    <text x="911" y="380" class="li" fill="#93c5fd">7 exercises planned</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g class="t" filter="url(#shadow)">
+    <!-- Week 5 -->
+    <rect x="40" y="440" width="265" height="250" rx="14" fill="#581c87"/>
+    <rect x="40" y="440" width="265" height="36" rx="14" fill="#a855f7"/>
+    <rect x="40" y="462" width="265" height="14" fill="#a855f7"/>
+    <text x="56" y="464" class="wk">WEEK 05</text>
+    <rect x="215" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="225" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <text x="56" y="508" class="ct">Database Design</text>
+    <text x="56" y="538" class="li">• ER modelling, cardinality</text>
+    <text x="56" y="562" class="li">• 1NF to BCNF, denormalising</text>
+    <text x="56" y="586" class="li">• Keys: identity vs UUID</text>
+    <text x="56" y="610" class="li">• Constraints as business rules</text>
+    <text x="56" y="634" class="li">• Zero-downtime migrations</text>
+    <text x="56" y="670" class="li" fill="#d8b4fe">7 exercises planned</text>
+
+    <!-- Week 6 -->
+    <rect x="325" y="440" width="265" height="250" rx="14" fill="#581c87"/>
+    <rect x="325" y="440" width="265" height="36" rx="14" fill="#a855f7"/>
+    <rect x="325" y="462" width="265" height="14" fill="#a855f7"/>
+    <text x="341" y="464" class="wk">WEEK 06</text>
+    <rect x="500" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="510" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <text x="341" y="508" class="ct">Indexing &amp; Performance</text>
+    <text x="341" y="538" class="li">• B-trees, composite indexes</text>
+    <text x="341" y="562" class="li">• EXPLAIN ANALYZE, buffers</text>
+    <text x="341" y="586" class="li">• SARGability, statistics</text>
+    <text x="341" y="610" class="li">• GIN, GiST, BRIN, partial</text>
+    <text x="341" y="634" class="li">• Keyset pagination, N+1</text>
+    <text x="341" y="670" class="li" fill="#d8b4fe">7 exercises planned</text>
+
+    <!-- Week 7 -->
+    <rect x="610" y="440" width="265" height="250" rx="14" fill="#7c2d12"/>
+    <rect x="610" y="440" width="265" height="36" rx="14" fill="#f97316"/>
+    <rect x="610" y="462" width="265" height="14" fill="#f97316"/>
+    <text x="626" y="464" class="wk">WEEK 07</text>
+    <rect x="785" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="795" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <text x="626" y="508" class="ct">Transactions &amp; Locks</text>
+    <text x="626" y="538" class="li">• ACID, isolation levels</text>
+    <text x="626" y="562" class="li">• Anomalies, lost updates</text>
+    <text x="626" y="586" class="li">• MVCC and VACUUM</text>
+    <text x="626" y="610" class="li">• Deadlocks, SKIP LOCKED</text>
+    <text x="626" y="634" class="li">• Idempotency, retries</text>
+    <text x="626" y="670" class="li" fill="#fdba74">7 exercises planned</text>
+
+    <!-- Week 8 -->
+    <rect x="895" y="440" width="265" height="250" rx="14" fill="#7c2d12"/>
+    <rect x="895" y="440" width="265" height="36" rx="14" fill="#f97316"/>
+    <rect x="895" y="462" width="265" height="14" fill="#f97316"/>
+    <text x="911" y="464" class="wk">WEEK 08</text>
+    <rect x="1070" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="1080" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <text x="911" y="508" class="ct">Production &amp; Architecture</text>
+    <text x="911" y="538" class="li">• Views, procedures, triggers</text>
+    <text x="911" y="562" class="li">• Security, roles, RLS</text>
+    <text x="911" y="586" class="li">• Partitioning, replication</text>
+    <text x="911" y="610" class="li">• Backups, PITR, scaling</text>
+    <text x="911" y="634" class="li">• Capstone + system design</text>
+    <text x="911" y="670" class="li" fill="#fdba74">Capstone project planned</text>
+  </g>
+
+  <!-- Flow arrows between cards -->
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="306" y1="275" x2="322" y2="275"/>
+    <line x1="591" y1="275" x2="607" y2="275"/>
+    <line x1="876" y1="275" x2="892" y2="275"/>
+    <path d="M 1027 402 L 1027 420 L 172 420 L 172 436"/>
+    <line x1="306" y1="565" x2="322" y2="565"/>
+    <line x1="591" y1="565" x2="607" y2="565"/>
+    <line x1="876" y1="565" x2="892" y2="565"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="730" class="t foot">Each week: concepts (plain English → technical → senior) · verified video lectures · cheatsheet · conceptual practice · hands-on exercises · solutions · 3-level interview questions</text>
+</svg>

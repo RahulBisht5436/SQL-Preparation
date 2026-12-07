@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopSphere SQL Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ShopSphere <span>SQL Lab</span></div>
+    <div id="db-status" class="status status-unknown" title="Database connection">checking database...</div>
+    <div class="topbar-actions">
+      <button id="btn-export" type="button" title="Download this week's answers as week-NN.sql for the terminal checker">Export answers</button>
+      <button id="btn-schema" type="button" aria-expanded="false">Schema</button>
+      <button id="btn-reset" type="button" class="danger" title="Restore the original ShopSphere data">Reset database</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" aria-label="Exercises">
+      <button type="button" class="task-link scratch" data-task="scratch">Scratchpad (free practice)</button>
+      <div id="tree"><p class="muted">Loading exercises...</p></div>
+    </nav>
+
+    <main>
+      <section id="task-panel" class="card">
+        <h1 id="task-title">Scratchpad</h1>
+        <p id="task-prompt"></p>
+        <p id="task-expected" class="expected" hidden></p>
+        <p id="task-order" class="muted" hidden></p>
+      </section>
+
+      <section class="card editor-card">
+        <div class="toolbar">
+          <button id="btn-run" type="button" class="primary" title="Ctrl+Enter (runs the selection if there is one)">Run</button>
+          <button id="btn-check" type="button" class="success" title="Ctrl+Shift+Enter">Check answer</button>
+          <button id="btn-expected" type="button">Show expected result</button>
+          <button id="btn-starter" type="button" hidden>Load broken query</button>
+          <span class="spacer"></span>
+          <span class="muted small">Ctrl+Enter run &middot; Ctrl+Shift+Enter check</span>
+        </div>
+        <label for="editor" class="visually-hidden">SQL editor</label>
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+      </section>
+
+      <section id="output" class="card" aria-live="polite">
+        <p class="muted">Results appear here. <strong>Run</strong> executes your SQL (scripts allowed, changes are kept until you reset).
+          <strong>Check answer</strong> grades a single query read-only against the reference solution.</p>
+      </section>
+    </main>
+
+    <aside id="schema-panel" hidden aria-label="Database schema">
+      <h2>Schema</h2>
+      <p class="muted small">Click a name to insert it.</p>
+      <div id="schema-tree"></div>
+    </aside>
+  </div>
+</body>
+</html>

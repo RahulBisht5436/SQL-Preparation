@@ -1,0 +1,73 @@
+# The course lab: a PostgreSQL database with the ShopSphere data, plus a browser-based SQL lab that
+# runs your queries and checks your exercise answers. Everything runs locally from this repository.
+#
+#   docker compose up -d --build    start both (the data loads on the first start)
+#   open http://localhost:8080      the lab
+#   docker compose down             stop (keeps your data)
+#   docker compose down -v          stop AND wipe the data volume (next `up` reloads the original data)
+#
+# Both ports are bound to 127.0.0.1, so nothing is reachable from your network.
+# The default passwords are for local practice only; override them in a .env file (see .env.example).
+
+name: sql-practice
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: sql-practice-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-practice}
+      POSTGRES_DB: sql_practice
+    ports:
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+    volumes:
+      # Scripts in /docker-entrypoint-initdb.d run once, on the first start of an empty volume, in name order.
+      - ./datasets/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./datasets/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # TCP check: the init-time server listens on a socket only, so this stays
+      # unhealthy until the seed scripts have finished.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d sql_practice"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  lab:
+    build: ./lab
+    image: sql-practice-lab:local
+    container_name: sql-practice-lab
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      LAB_BIND: 0.0.0.0
+      PORT: 8080
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: sql_practice
+      LAB_ADMIN_USER: postgres
+      LAB_ADMIN_PASSWORD: ${POSTGRES_PASSWORD:-practice}
+      LAB_LEARNER_USER: learner
+      LAB_LEARNER_PASSWORD: ${LAB_LEARNER_PASSWORD:-learner}
+      COURSE_ROOT: /course
+    ports:
+      - "127.0.0.1:${LAB_PORT:-8080}:8080"
+    volumes:
+      # The course files (solutions, exercises, datasets, my-answers) are read live, read-only.
+      - .:/course:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 100
+    restart: unless-stopped
+
+volumes:
+  pgdata:
