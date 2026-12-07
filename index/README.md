@@ -52,8 +52,8 @@ timeline
 | :---: | --- | --- | --- |
 | 01 | [SQL Foundations](../week-01-sql-foundations/README.md) | Foundations | **Ready** |
 | 02 | [Aggregations and Joins](../week-02-aggregations-and-joins/README.md) | Foundations | **Ready** |
-| 03 | [Subqueries, CTEs and Set Operations](../week-03-subqueries-ctes-and-set-operations/README.md) | Intermediate | Outline |
-| 04 | [Window Functions and Analytics](../week-04-window-functions-and-analytics/README.md) | Intermediate | Outline |
+| 03 | [Subqueries, CTEs and Set Operations](../week-03-subqueries-ctes-and-set-operations/README.md) | Intermediate | **Ready** |
+| 04 | [Window Functions and Analytics](../week-04-window-functions-and-analytics/README.md) | Intermediate | **Ready** |
 | 05 | [Database Design and Normalisation](../week-05-database-design-and-normalization/README.md) | Advanced | Outline |
 | 06 | [Indexing and Query Optimisation](../week-06-indexing-and-query-optimization/README.md) | Advanced | Outline |
 | 07 | [Transactions and Concurrency](../week-07-transactions-and-concurrency/README.md) | Senior | Outline |
@@ -320,8 +320,8 @@ SQL-Preparation/
 │   ├── exercises/README.md
 │   └── solutions/exercise-01 ... exercise-06
 ├── week-02-aggregations-and-joins/    READY (same layout)
-├── week-03-subqueries-ctes-and-set-operations/    Outline
-├── week-04-window-functions-and-analytics/        Outline
+├── week-03-subqueries-ctes-and-set-operations/    READY (same layout)
+├── week-04-window-functions-and-analytics/        READY (same layout)
 ├── week-05-database-design-and-normalization/     Outline
 ├── week-06-indexing-and-query-optimization/       Outline
 ├── week-07-transactions-and-concurrency/          Outline
