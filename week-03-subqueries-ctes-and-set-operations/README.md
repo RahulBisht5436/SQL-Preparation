@@ -3,96 +3,99 @@
 > From "one query, one level" to "I can break any problem into named steps, and I know which form of
 > subquery is correct and which is a trap."
 
-> **Status: outline.** The topics, exercises and resources below are the plan for this week. The full
-> concepts file, exercises and solutions will follow the same format as
-> [Week 01](../week-01-sql-foundations/README.md) and [Week 02](../week-02-aggregations-and-joins/README.md).
+## Who this week is for
+
+Anyone who has finished Week 02. If you already use CTEs at work, skim `01-concepts.md` sections 1 to 9,
+then read sections 5 (the `NOT IN` trap), 11 (how recursion executes) and 14 to 15 (what the optimizer
+does), and go straight to Exercises 3, 5 and 7.
 
 ## Learning outcomes
 
-1. Write scalar, row, table (derived) and correlated subqueries, and say which kind each one is.
+By the end of this week you should be able to:
+
+1. Write scalar, list, table (derived) and correlated subqueries, and say which kind each one is.
 2. Choose correctly between `IN`, `EXISTS` and joins, and explain the **`NOT IN` NULL trap**.
-3. Structure complex queries as readable pipelines with CTEs (`WITH ... AS`).
-4. Walk hierarchies of unknown depth with **recursive CTEs** (the org chart, the category tree).
-5. Combine result sets with `UNION`, `UNION ALL`, `INTERSECT` and `EXCEPT`, and know when duplicates matter.
-6. Use `LATERAL` joins for "top N per group" and per-row computations.
-7. Reason about how the optimizer treats subqueries and CTEs (inlining, materialisation, decorrelation).
+3. Structure complex queries as readable pipelines with CTEs, with a stated grain for every step.
+4. Walk hierarchies of unknown depth with **recursive CTEs** (the org chart, the category tree), and
+   protect them against cycles.
+5. Combine and compare result sets with `UNION`, `UNION ALL`, `INTERSECT` and `EXCEPT`, and use `EXCEPT`
+   to test a refactor.
+6. Use `LATERAL` joins for "top N per group" and "Nth row per group".
+7. Explain how PostgreSQL treats subqueries and CTEs: semi-joins, anti-joins, `SubPlan`s, and CTE
+   inlining versus materialisation.
 
-## Topic outline
+## Time budget
 
-### Level 1 - Foundations
-- What a subquery is: a query used as a value, a list or a table
-- Scalar subqueries in `SELECT` and `WHERE` (for example "employees earning above the company average")
-- Subqueries in `FROM` (derived tables), revisiting the Week 02 fan-out fix
-- `IN (subquery)` and `NOT IN (subquery)`
-- `UNION` vs `UNION ALL`; column count and type rules
+Roughly 8 to 10 hours in total. A suggested split:
 
-### Level 2 - Intermediate
-- Correlated subqueries: the subquery that runs "per outer row" (conceptually)
-- `EXISTS` / `NOT EXISTS`, semi-joins and anti-joins
-- **The `NOT IN` NULL trap**: why one NULL in the subquery makes the whole result empty
-- CTEs as named steps: readability, reuse within a query, debugging step by step
-- `INTERSECT` and `EXCEPT`, and using `EXCEPT` to diff two result sets (data reconciliation)
-- `generate_series` and calendar tables for gap-free reports
+- Reading `01-concepts.md`: 2 to 2.5 hours (Parts 1 and 2 on one day, Parts 3 to 7 on another)
+- Videos from `02-resources.md`: 60 to 90 minutes
+- Exercises 1 to 7: 4 hours
+- Conceptual practice and interview questions: 90 minutes
 
-### Level 3 - Advanced and senior
-- Recursive CTEs: anchor member, recursive member, termination; depth and path tracking; cycle detection
-  (`CYCLE` clause in PostgreSQL 14+)
-- `LATERAL` joins: top-N per group, calling set-returning functions per row
-- Data-modifying CTEs (`WITH moved AS (DELETE ... RETURNING ...) INSERT ...`)
-- Optimizer behaviour: subquery decorrelation, semi-join and anti-join plans, CTE inlining vs
-  `MATERIALIZED` / `NOT MATERIALIZED` (PostgreSQL 12+)
-- When a correlated subquery is fine and when it causes per-row execution at scale
-- Readability vs performance: when to refactor a 300-line CTE chain into views or staged tables
+## Prerequisites
 
-## Planned exercises
+- Week 02 completed, especially the grain and fan-out ideas (Exercise 5) and the customer summary
+  (Exercise 6.3), which you will rebuild as a CTE pipeline.
+- The SQL Lab running, ideally with a fresh load: click **Reset database** in the lab, or run
+  `.\lab.ps1 reset` (`./lab.sh reset`). See [../lab/README.md](../lab/README.md).
+- The ER diagram in [../datasets/README.md](../datasets/README.md). This week you need the two
+  self-referencing relationships: `employees.manager_id` and `categories.parent_category_id`, plus
+  `customers.referred_by_customer_id`.
 
-| # | Exercise | Focus |
-| --- | --- | --- |
-| 1 | Subqueries as values and lists | Scalar subqueries, above-average comparisons, `IN` |
-| 2 | Correlated subqueries and EXISTS | Latest order per customer, customers who bought from every category |
-| 3 | The NOT IN trap | Reproduce the empty result with a NULL, then fix it three ways |
-| 4 | Refactor with CTEs | Rewrite the Week 02 customer summary as a CTE pipeline |
-| 5 | Recursive CTEs | Full reporting chain for each employee; category paths such as `Electronics > Computers` |
-| 6 | Set operations | Customers active in both 2023 and 2024, churned customers, reconciliation with `EXCEPT` |
-| 7 | Mini-capstone | Cohort-style report: first-order month, repeat purchase, time to second order |
+## Files in this folder
 
-## Planned interview questions
+| File | What it is for |
+| --- | --- |
+| [01-concepts.md](01-concepts.md) | Subqueries, CTEs, recursion, set operations and `LATERAL`, from plain English to optimizer behaviour. |
+| [02-resources.md](02-resources.md) | Verified video lectures, documentation and articles. |
+| [03-cheatsheet.md](03-cheatsheet.md) | Syntax, patterns, `EXPLAIN` nodes and dialect differences. |
+| [04-conceptual-practice.md](04-conceptual-practice.md) | Prediction puzzles and concept checks with hidden answers. |
+| [interview-questions.md](interview-questions.md) | Interview questions at three levels. |
+| [exercises/](exercises/) | Seven exercises, ending with a first-and-second-order cohort analysis. |
+| [solutions/](solutions/) | Runnable solutions and explanations. |
 
-- Difference between a correlated and a non-correlated subquery
-- `IN` vs `EXISTS` vs `JOIN`: correctness and performance
-- Why `NOT IN` returns nothing when the list contains NULL
-- `UNION` vs `UNION ALL` (and why `UNION ALL` is the default choice)
-- Write a recursive query for an org chart
-- Senior: "Is a CTE an optimisation fence?" (Depends on the database and version)
-- Staff: managing complex reporting SQL in a codebase (views, dbt models, testing)
+## Suggested order
 
-## Starter resources
+1. Read Part 1 of `01-concepts.md` (sections 1 to 6: subqueries).
+2. Do Exercises 1 and 2.
+3. Read section 5 again, slowly, then do Exercise 3 (the `NOT IN` trap).
+4. Read Part 2 (CTEs), then do Exercise 4.
+5. Read Part 3 (recursive CTEs), then do Exercise 5.
+6. Read Parts 4 and 5 (set operations and `LATERAL`), then do Exercises 6 and 7.
+7. Read Parts 6 and 7 (optimizer and senior perspective).
+8. Compare against `solutions/`, then self-test with `04-conceptual-practice.md` and
+   `interview-questions.md`.
 
-| Resource | Type | Link |
-| --- | --- | --- |
-| Recursive SQL Queries Tutorial - techTFQ | Video | https://www.youtube.com/watch?v=7hZYh9qXxe4 |
-| SQL Full Course (30 Hours) - Data with Baraa (subqueries and CTE sections) | Video | https://www.youtube.com/watch?v=SSKVgrwhzus |
-| PostgreSQL docs: `WITH` queries (CTEs, recursion) | Docs | https://www.postgresql.org/docs/current/queries-with.html |
-| PostgreSQL docs: subquery expressions (`EXISTS`, `IN`, `ANY`, `ALL`) | Docs | https://www.postgresql.org/docs/current/functions-subquery.html |
-| PostgreSQL docs: combining queries (`UNION`, `INTERSECT`, `EXCEPT`) | Docs | https://www.postgresql.org/docs/current/queries-union.html |
-| Modern SQL: `WITH` and `WITH RECURSIVE` | Article | https://modern-sql.com/feature/with |
-| PostgreSQL Exercises: "Joins and Subqueries" and "Recursive" | Practice | https://pgexercises.com/ |
+## Completion checklist
 
-## Planned files
+Tick these off honestly before moving to Week 04.
 
-```
-week-03-subqueries-ctes-and-set-operations/
-├── README.md
-├── 01-concepts.md
-├── 02-resources.md
-├── 03-cheatsheet.md
-├── 04-conceptual-practice.md
-├── interview-questions.md
-├── exercises/README.md
-└── solutions/exercise-01 ... exercise-07 (solution.sql + explanation.md)
-```
+- [ ] I can say whether a subquery is scalar, list or table, and whether it is correlated.
+- [ ] I can explain why `NOT IN` returns nothing when the list contains NULL, using TRUE, FALSE and
+      UNKNOWN, and I default to `NOT EXISTS`.
+- [ ] I know what a scalar subquery returns for zero rows (NULL) and for two rows (an error).
+- [ ] I can rewrite a nested query as a CTE pipeline and test each step on its own.
+- [ ] I can write a recursive CTE from memory, walking a hierarchy both down and up, and explain how
+      it terminates.
+- [ ] I use `UNION ALL` by default and can explain when `UNION` is needed.
+- [ ] I can compare two queries' results with `EXCEPT` in both directions.
+- [ ] I can explain whether a CTE is an optimisation fence in PostgreSQL 17, and why the answer differs
+      by database.
+- [ ] I can answer every Level 1 question in `interview-questions.md` out loud, without notes.
+
+## Common traps this week
+
+- `NOT IN` against a nullable column (`manager_id`, `department_id`, `referred_by_customer_id`).
+- A scalar subquery that returns more than one row once the data changes.
+- Forgetting the correlation in a correlated subquery, or reusing the outer alias inside it.
+- Using a join where a semi-join was meant, then "fixing" the duplicates with `DISTINCT`.
+- No type cast in a recursive CTE's anchor (`first_name::text`).
+- `UNION` silently removing legitimate duplicates.
+- Reading a young cohort's low repeat rate as bad performance instead of a short observation window.
 
 ---
 
-Previous: [Week 02](../week-02-aggregations-and-joins/README.md) | Up: [Course index](../index/README.md) |
+Previous: [Week 02 - Aggregations and Joins](../week-02-aggregations-and-joins/README.md) |
+Up: [Course index](../index/README.md) |
 Next: [Week 04 - Window Functions and Analytics](../week-04-window-functions-and-analytics/README.md)

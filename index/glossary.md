@@ -10,11 +10,12 @@ Terms are in alphabetical order.
 | **Alias** | A temporary name for a column (`AS total`) or a table (`FROM orders o`) | 01 |
 | **Anti-join** | Finding rows in one table that have *no* match in another ("customers who never ordered") | 02, 03 |
 | **Autocommit** | A client mode where every statement is committed immediately as its own transaction | 01, 07 |
-| **B-tree** | The default index structure: a balanced, sorted tree that finds a value in a few page reads | 06 |
 | **BCNF** | Boyce-Codd Normal Form, a stricter version of 3NF | 05 |
+| **B-tree** | The default index structure: a balanced, sorted tree that finds a value in a few page reads | 06 |
 | **Cardinality** | (1) The number of rows. (2) The type of relationship: one-to-one, one-to-many, many-to-many | 02, 05 |
 | **Cartesian product** | Every row of one table paired with every row of another. What a `CROSS JOIN` produces | 02 |
 | **CDC** | Change Data Capture: streaming every change made to a database to other systems | 08 |
+| **Cohort** | A group of customers who share a starting point, such as the quarter of their first order, compared over time | 03 |
 | **Collation** | The rules a database uses to compare and sort text, including case sensitivity | 01 |
 | **Constraint** | A rule the database enforces on data: `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `NOT NULL`, `CHECK` | 01, 05 |
 | **Correlated subquery** | A subquery that refers to a column of the outer query, so it is (logically) evaluated per outer row | 03 |
@@ -23,15 +24,19 @@ Terms are in alphabetical order.
 | **DCL / DDL / DML / DQL / TCL** | The SQL sub-languages: permissions / structure / data changes / queries / transactions | 01 |
 | **Deadlock** | Two transactions each waiting for a lock the other holds. The database kills one of them | 07 |
 | **Declarative** | Describing *what* result you want rather than *how* to compute it | 01 |
+| **Decorrelation** | The optimizer rewriting a correlated subquery into a join so it does not run once per outer row | 03 |
 | **Denormalisation** | Deliberately storing data redundantly to make reads faster or simpler, at the cost of keeping copies consistent | 05 |
 | **Derived table** | A subquery used in `FROM` as if it were a table | 02, 03 |
+| **Deterministic query** | A query that returns the same rows in the same order every time on the same data. Ranking and `ORDER BY ... LIMIT` need a unique tie-breaker to be deterministic | 01, 04 |
 | **Dirty read** | Reading another transaction's uncommitted changes | 07 |
 | **EXPLAIN** | Shows the execution plan the database chose for a query. `EXPLAIN ANALYZE` also runs it and reports real timings | 01, 06 |
 | **Fan-out** | Rows multiplying because of a one-to-many join, which inflates sums and counts | 02 |
 | **Foreign key** | A column whose values must exist as a key in another table | 01 |
 | **Frame (window frame)** | The subset of rows within a window partition that a window function looks at, for example "the previous 2 rows and this one" | 04 |
 | **Functional dependency** | When one column's value determines another's (a customer id determines the customer's name) | 02, 05 |
+| **Gaps and islands** | Finding runs of consecutive rows that share a property (islands) and the breaks between them (gaps), such as login streaks | 04 |
 | **Grain** | What one row of a result represents: one order, one order line, one customer per month | 02 |
+| **GROUPING SETS / ROLLUP / CUBE** | `GROUP BY` extensions that compute several groupings in one query, for example detail rows plus subtotals and a grand total | 04 |
 | **Half-open range** | A range that includes its start and excludes its end: `>= start AND < end`. The correct way to filter timestamps | 01 |
 | **Hash join** | A join algorithm that builds a hash table from one input and probes it with the other | 02, 06 |
 | **Idempotent** | An operation that has the same effect whether it runs once or several times | 07 |
@@ -39,8 +44,10 @@ Terms are in alphabetical order.
 | **Isolation level** | How strictly concurrent transactions are separated: Read Committed, Repeatable Read, Serializable | 07 |
 | **Join** | Combining rows from two tables that satisfy a condition | 02 |
 | **Keyset pagination** | Paging by "rows after the last one I saw" (`WHERE id > :last`) instead of `OFFSET`. Fast at any depth | 01, 06 |
+| **LATERAL** | A subquery in `FROM` that can refer to tables listed before it, so it runs once per row; used for top N per group | 03 |
 | **Lost update** | Two transactions read the same value, both modify it, and one overwrites the other's change | 07 |
 | **Materialised view** | A view whose result is stored and refreshed on demand, trading freshness for speed | 08 |
+| **Median** | The middle value of a sorted list. Less affected by a few extreme values than the mean (`PERCENTILE_CONT(0.5)`) | 04 |
 | **Merge join** | A join algorithm that walks two inputs sorted on the join key | 02, 06 |
 | **MVCC** | Multi-Version Concurrency Control: keeping several versions of a row so that readers and writers do not block each other | 07 |
 | **Nested loop join** | A join algorithm that, for each row of one input, looks up matches in the other | 02, 06 |
@@ -49,17 +56,25 @@ Terms are in alphabetical order.
 | **OLTP / OLAP** | Online Transaction Processing (many small reads and writes) vs Online Analytical Processing (large scans and aggregations) | 05, 08 |
 | **Optimizer / planner** | The part of the database that chooses how to execute a query | 01, 06 |
 | **Partitioning** | Splitting one large table into smaller physical pieces (for example one per month) that still behave as one table | 08 |
+| **Peers** | Rows with the same `ORDER BY` value inside a window. A `RANGE` frame treats them as one step | 04 |
 | **Phantom read** | Re-running a query in the same transaction and seeing new rows that another transaction inserted | 07 |
 | **PITR** | Point-In-Time Recovery: restoring a database to its exact state at a chosen moment | 08 |
+| **Pivot** | Turning values of one column into separate columns, such as one revenue column per year | 04 |
 | **Primary key** | The column or columns that uniquely identify each row; unique and never NULL | 01 |
 | **Recursive CTE** | A CTE that refers to itself, used to walk trees and graphs of unknown depth | 03 |
+| **Relational division** | Finding rows related to *every* member of another set, such as customers who bought from every category | 03 |
 | **Replication** | Keeping copies of a database on other servers, for availability and read scaling | 08 |
+| **RFM** | Recency, Frequency, Monetary: a customer segmentation based on how recently, how often and how much customers buy | 04 |
+| **Right-censoring** | When recent data has not had time to show an outcome yet, such as young cohorts that look like they never return | 03 |
 | **Row-level security (RLS)** | Policies that restrict which rows each user can see or change | 08 |
 | **SARGable** | "Search ARGument able": a condition written so that an index can be used (for example no function wrapped around the indexed column) | 01, 06 |
+| **Scalar subquery** | A subquery that returns one row and one column, usable anywhere a single value is. Returns NULL when it finds no rows | 03 |
 | **Schema** | (1) The structure of a database: tables, columns, constraints. (2) In PostgreSQL, a namespace that contains tables | 01, 05 |
 | **Selectivity** | The fraction of rows a condition matches. Selective conditions (few rows) benefit most from indexes | 06 |
 | **Self join** | Joining a table to itself, for example to pair employees with their managers | 02 |
 | **Semi-join** | Returning rows from one table that have *at least one* match in another, without duplicating them (`EXISTS`) | 03 |
+| **Sessionisation** | Splitting a stream of events into sessions, starting a new one after a period of inactivity | 04 |
+| **Set operation** | Combining whole result sets with `UNION`, `INTERSECT` or `EXCEPT` | 03 |
 | **Sharding** | Splitting data across several independent database servers by a key | 08 |
 | **SQL injection** | An attack where user input is executed as SQL because it was concatenated into a query string | 01, 08 |
 | **Statistics** | Summary information about the data (row counts, value distributions) that the planner uses to estimate costs | 01, 06 |

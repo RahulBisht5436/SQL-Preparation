@@ -31,8 +31,8 @@ senior engineer's perspective, with hands-on exercises and verified solutions.
 | :---: | --- | --- | :---: |
 | 01 | [SQL Foundations](week-01-sql-foundations/README.md) | Query, filter, sort and safely change data; master NULL logic | Ready |
 | 02 | [Aggregations and Joins](week-02-aggregations-and-joins/README.md) | Combine tables and build summary reports you can defend | Ready |
-| 03 | [Subqueries, CTEs and Set Operations](week-03-subqueries-ctes-and-set-operations/README.md) | Break problems into steps; walk hierarchies recursively | Outline |
-| 04 | [Window Functions and Analytics](week-04-window-functions-and-analytics/README.md) | Rank, compare and accumulate rows; solve analytics puzzles | Outline |
+| 03 | [Subqueries, CTEs and Set Operations](week-03-subqueries-ctes-and-set-operations/README.md) | Break problems into steps; walk hierarchies recursively | Ready |
+| 04 | [Window Functions and Analytics](week-04-window-functions-and-analytics/README.md) | Rank, compare and accumulate rows; solve analytics puzzles | Ready |
 | 05 | [Database Design and Normalisation](week-05-database-design-and-normalization/README.md) | Design schemas that stay correct and evolve safely | Outline |
 | 06 | [Indexing and Query Optimisation](week-06-indexing-and-query-optimization/README.md) | Read execution plans and make slow queries fast | Outline |
 | 07 | [Transactions and Concurrency](week-07-transactions-and-concurrency/README.md) | Keep data correct under concurrent load | Outline |
