@@ -33,8 +33,8 @@ senior engineer's perspective, with hands-on exercises and verified solutions.
 | 02 | [Aggregations and Joins](week-02-aggregations-and-joins/README.md) | Combine tables and build summary reports you can defend | Ready |
 | 03 | [Subqueries, CTEs and Set Operations](week-03-subqueries-ctes-and-set-operations/README.md) | Break problems into steps; walk hierarchies recursively | Ready |
 | 04 | [Window Functions and Analytics](week-04-window-functions-and-analytics/README.md) | Rank, compare and accumulate rows; solve analytics puzzles | Ready |
-| 05 | [Database Design and Normalisation](week-05-database-design-and-normalization/README.md) | Design schemas that stay correct and evolve safely | Outline |
-| 06 | [Indexing and Query Optimisation](week-06-indexing-and-query-optimization/README.md) | Read execution plans and make slow queries fast | Outline |
+| 05 | [Database Design and Normalisation](week-05-database-design-and-normalization/README.md) | Design schemas that stay correct and evolve safely | Ready |
+| 06 | [Indexing and Query Optimisation](week-06-indexing-and-query-optimization/README.md) | Read execution plans and make slow queries fast | Ready |
 | 07 | [Transactions and Concurrency](week-07-transactions-and-concurrency/README.md) | Keep data correct under concurrent load | Outline |
 | 08 | [Production SQL and Architecture](week-08-production-sql-and-architecture/README.md) | Secure, scale and operate databases; capstone project | Outline |
 
@@ -87,8 +87,9 @@ run `./lab.sh check my-answers/week-01.sql`. Full details, grading rules and the
 
 **ShopSphere** is a fictional online store with 8 tables: departments, employees (with a manager
 hierarchy), customers (with referrals), a category tree, products, orders, order items and payments
-(including split payments and refunds). Schema, ER diagram and business rules:
-[datasets/README.md](datasets/README.md).
+(including split payments and refunds). Week 05 adds a messy legacy export to normalise, and Week 06
+builds a deterministic 3-million-row copy (`./lab.sh bigdata`) so that query plans behave as they do in
+production. Schema, ER diagram and business rules: [datasets/README.md](datasets/README.md).
 
 ## Who this is for
 

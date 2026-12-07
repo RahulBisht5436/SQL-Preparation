@@ -184,3 +184,25 @@ INSERT INTO payments (payment_id, order_id, amount, method, paid_at) VALUES
     (27, 25,  1804.05, 'card',       '2024-08-18 15:01:00'),
     (28, 27,   899.00, 'upi',        '2024-10-10 17:31:00'),
     (29, 29,  2338.20, 'card',       '2024-12-05 14:21:00');
+
+-- The legacy export keeps every inconsistency the old system allowed (Week 05, Exercise 1).
+INSERT INTO legacy_orders (order_ref, order_date, customer_email, customer_name, customer_city,
+                           customer_phones, sales_rep, rep_office, product_sku, product_name,
+                           category, unit_price, quantity) VALUES
+    ('L-1001', '2022-01-15', 'ravi.k@example.com',  'Ravi Kumar',         'Pune',        '98200 11111; 98200 22222', 'Kiran', 'Delhi',     'SKU-101', 'Laptop Stand',        'Accessories', 49.00, 1),
+    ('L-1001', '2022-01-15', 'ravi.k@example.com',  'Ravi Kumar',         'Pune',        '98200 11111; 98200 22222', 'Kiran', 'Delhi',     'SKU-104', 'USB-C Cable 1m',      'Cables',       9.00, 2),
+    ('L-1002', '2022-02-03', 'priya.n@example.com', 'Priya Nair',         'Mumbai',      '98111 44444',              'Meena', 'Mumbai',    'SKU-105', 'Monitor 24in',        'Displays',   199.00, 1),
+    ('L-1002', '2022-02-03', 'priya.n@example.com', 'Priya Nair',         'Mumbai',      '98111 44444',              'Meena', 'Mumbai',    'SKU-104', 'USB C Cable 1m',      'Cables',       9.00, 1),
+    ('L-1003', '2022-03-10', 'sam.lee@example.com', 'Sam Lee',            'Singapore',   NULL,                       NULL,    NULL,        'SKU-102', 'Wireless Mouse',      'Accessories', 25.00, 2),
+    ('L-1004', '2022-04-22', 'Ravi.K@example.com',  'Ravi Kumar',         'Pune',        '98200 11111',              'Kiran', 'New Delhi', 'SKU-103', 'Mechanical Keyboard', 'Peripherals', 89.00, 1),
+    ('L-1005', '2022-05-05', 'anita.d@example.com', 'Anita Desai',        'Bengaluru',   '99000 33333',              'Meena', 'Mumbai',    'SKU-106', 'Webcam HD',           'Accessories', 59.00, 1),
+    ('L-1005', '2022-05-06', 'anita.d@example.com', 'Anita Desai',        'Bengaluru',   '99000 33333',              'Meena', 'Mumbai',    'SKU-102', 'Wireless Mouse',      'Accessories', 22.50, 1),
+    ('L-1006', '2022-06-18', 'priya.n@example.com', 'Priya Nair',         'Pune',        '98111 44444; 98111 55555', NULL,    NULL,        'SKU-103', 'Mechanical Keyboard', 'Accessories', 89.00, 1),
+    ('L-1006', '2022-06-18', 'priya.n@example.com', 'Priya Nair',         'Pune',        '98111 44444; 98111 55555', NULL,    NULL,        'SKU-101', 'Laptop Stand',        'Accessories', 49.00, 1),
+    ('L-1007', '2022-07-30', 'john.o@example.com',  'John O''Brien',      'London',      '+44 7700 900123',          NULL,    NULL,        'SKU-105', 'Monitor 24in',        'Displays',   189.00, 2),
+    ('L-1008', '2022-08-12', 'anita.d@example.com', 'Anita Desai-Rao',    'Bengaluru',   '99000 33333',              'Kiran', 'Delhi',     'SKU-104', 'USB-C Cable 1m',      'Cables',       9.00, 3),
+    ('L-1008', '2022-08-12', 'anita.d@example.com', 'Anita Desai-Rao',    'Bengaluru',   '99000 33333',              'Kiran', 'Delhi',     'SKU-102', 'Wireless Mouse',      'Accessories', 25.00, 1),
+    ('L-1009', '2022-09-09', 'maria@example.com',   'Maria Garcia Lopez', 'Madrid',      NULL,                       NULL,    NULL,        'SKU-106', 'Webcam HD',           'Accessories', 59.00, 1),
+    ('L-1010', '2022-10-01', 'cher@example.com',    'Cher',               'Los Angeles', '+1 310 555 0100',          'Meena', 'Mumbai',    'SKU-101', 'Laptop Stand',        'Accessories', 47.00, 2),
+    ('L-1011', '2022-11-11', 'ravi.k@example.com',  'Ravi Kumar',         'Pune',        '98200 22222',              'Kiran', 'Delhi',     'SKU-102', 'Wireless Mouse',      'Accessories', 25.00, 1),
+    ('L-1011', '2022-11-11', 'ravi.k@example.com',  'Ravi Kumar',         'Pune',        '98200 22222',              'Kiran', 'Delhi',     'SKU-106', 'Webcam HD',           'Accessories', 55.00, 1);

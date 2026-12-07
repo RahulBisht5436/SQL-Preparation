@@ -54,8 +54,8 @@ timeline
 | 02 | [Aggregations and Joins](../week-02-aggregations-and-joins/README.md) | Foundations | **Ready** |
 | 03 | [Subqueries, CTEs and Set Operations](../week-03-subqueries-ctes-and-set-operations/README.md) | Intermediate | **Ready** |
 | 04 | [Window Functions and Analytics](../week-04-window-functions-and-analytics/README.md) | Intermediate | **Ready** |
-| 05 | [Database Design and Normalisation](../week-05-database-design-and-normalization/README.md) | Advanced | Outline |
-| 06 | [Indexing and Query Optimisation](../week-06-indexing-and-query-optimization/README.md) | Advanced | Outline |
+| 05 | [Database Design and Normalisation](../week-05-database-design-and-normalization/README.md) | Advanced | **Ready** |
+| 06 | [Indexing and Query Optimisation](../week-06-indexing-and-query-optimization/README.md) | Advanced | **Ready** |
 | 07 | [Transactions and Concurrency](../week-07-transactions-and-concurrency/README.md) | Senior | Outline |
 | 08 | [Production SQL and Architecture](../week-08-production-sql-and-architecture/README.md) | Senior / Architect | Outline |
 
@@ -222,7 +222,9 @@ graph LR
 
 Every exercise uses **ShopSphere**: a small, hand-written e-commerce and HR database with deliberate
 traps (NULLs, split payments, refunds, a late-night order on 31 December, an employee who earns more than
-their manager). It is small enough to verify answers by eye.
+their manager). It is small enough to verify answers by eye. Week 05 adds `legacy_orders`, a messy
+export to normalise, and Week 06 generates `perf`, a deterministic million-order copy for measuring
+query plans.
 
 ```mermaid
 erDiagram
@@ -309,7 +311,8 @@ SQL-Preparation/
 ├── datasets/                          The ShopSphere practice database
 │   ├── README.md                      ER diagram, tables, business rules
 │   ├── 01-schema.sql                  Tables, constraints, indexes
-│   └── 02-seed.sql                    Hand-written data with deliberate traps
+│   ├── 02-seed.sql                    Hand-written data with deliberate traps
+│   └── 03-large-dataset.sql           Week 06: 3 million generated rows (perf schema), on demand
 ├── week-01-sql-foundations/           READY
 │   ├── README.md
 │   ├── 01-concepts.md
@@ -322,8 +325,8 @@ SQL-Preparation/
 ├── week-02-aggregations-and-joins/    READY (same layout)
 ├── week-03-subqueries-ctes-and-set-operations/    READY (same layout)
 ├── week-04-window-functions-and-analytics/        READY (same layout)
-├── week-05-database-design-and-normalization/     Outline
-├── week-06-indexing-and-query-optimization/       Outline
+├── week-05-database-design-and-normalization/     READY (same layout)
+├── week-06-indexing-and-query-optimization/       READY (same layout)
 ├── week-07-transactions-and-concurrency/          Outline
 └── week-08-production-sql-and-architecture/       Outline
 ```

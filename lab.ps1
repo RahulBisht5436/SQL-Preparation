@@ -7,7 +7,7 @@
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('up', 'down', 'open', 'status', 'logs', 'psql', 'reset', 'wipe', 'list', 'check', 'selftest', 'test', 'help')]
+    [ValidateSet('up', 'down', 'open', 'status', 'logs', 'psql', 'reset', 'wipe', 'bigdata', 'list', 'check', 'selftest', 'test', 'help')]
     [string]$Command = 'help',
 
     [Parameter(Position = 1, ValueFromRemainingArguments = $true)]
@@ -66,6 +66,14 @@ switch ($Command) {
     'psql'     { & docker exec -it sql-practice-db psql -U postgres -d sql_practice; exit $LASTEXITCODE }
     'reset'    { Invoke-LabCli reset }
     'wipe'     { Invoke-Compose down -v; Write-Host 'Data volume removed. Run .\lab.ps1 up to start fresh.' }
+    'bigdata' {
+        # Runs as the learner role (over the container's local socket) so the learner owns the
+        # perf schema, and outside the lab's 10-second statement limit.
+        Write-Host 'Building the perf schema (about 3 million rows, usually under a minute)...'
+        Get-Content -LiteralPath (Join-Path $Root 'datasets\03-large-dataset.sql') -Raw |
+            & docker exec -i sql-practice-db psql -U learner -d sql_practice -v ON_ERROR_STOP=1 -q -P pager=off
+        exit $LASTEXITCODE
+    }
     'list'     { Invoke-LabCli list @Rest }
     'check' {
         if ($Rest.Count -lt 1) { throw 'Usage: .\lab.ps1 check <answers.sql> [--week NN]' }
@@ -90,6 +98,7 @@ Usage: .\lab.ps1 <command>
   psql               open a psql shell on the practice database
   reset              restore the original ShopSphere data (fast, keeps containers running)
   wipe               stop and delete the data volume (next "up" reloads from scratch)
+  bigdata            build the Week 06 performance dataset (schema perf, ~3 million rows)
   list [week]        list the auto-checked tasks
   check <file>       grade an answers file, e.g. my-answers\week-01.sql
   selftest           verify every reference solution passes its own check

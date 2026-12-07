@@ -44,6 +44,7 @@ Usage: ./lab.sh <command>
   psql               open a psql shell on the practice database
   reset              restore the original ShopSphere data (fast, keeps containers running)
   wipe               stop and delete the data volume (next "up" reloads from scratch)
+  bigdata            build the Week 06 performance dataset (schema perf, ~3 million rows)
   list [week]        list the auto-checked tasks
   check <file>       grade an answers file, e.g. my-answers/week-01.sql
   selftest           verify every reference solution passes its own check
@@ -63,6 +64,11 @@ case "$cmd" in
   psql)     docker exec -it sql-practice-db psql -U postgres -d sql_practice ;;
   reset)    lab_cli reset ;;
   wipe)     compose down -v && echo 'Data volume removed. Run ./lab.sh up to start fresh.' ;;
+  bigdata)
+    # As the learner role (local socket) so it owns the perf schema, and without the lab's 10 s limit.
+    echo 'Building the perf schema (about 3 million rows, usually under a minute)...'
+    docker exec -i sql-practice-db psql -U learner -d sql_practice -v ON_ERROR_STOP=1 -q -P pager=off \
+      < "$ROOT/datasets/03-large-dataset.sql" ;;
   list)     lab_cli list "$@" ;;
   check)
     [ $# -ge 1 ] || { echo 'Usage: ./lab.sh check <answers.sql> [--week NN]' >&2; exit 2; }

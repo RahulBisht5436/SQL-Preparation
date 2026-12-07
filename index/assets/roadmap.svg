@@ -78,28 +78,28 @@
     <rect x="610" y="150" width="265" height="36" rx="14" fill="#3b82f6"/>
     <rect x="610" y="172" width="265" height="14" fill="#3b82f6"/>
     <text x="626" y="174" class="wk">WEEK 03</text>
-    <rect x="785" y="160" width="76" height="18" rx="9" fill="#1e293b"/><text x="795" y="173" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <rect x="795" y="160" width="66" height="18" rx="9" fill="#052e16"/><text x="806" y="173" class="badge" fill="#86efac">READY</text>
     <text x="626" y="218" class="ct">Subqueries &amp; CTEs</text>
     <text x="626" y="248" class="li">• Scalar, correlated subqueries</text>
     <text x="626" y="272" class="li">• EXISTS vs IN, NOT IN trap</text>
     <text x="626" y="296" class="li">• CTEs as named steps</text>
     <text x="626" y="320" class="li">• Recursive CTEs, hierarchies</text>
     <text x="626" y="344" class="li">• UNION, INTERSECT, EXCEPT</text>
-    <text x="626" y="380" class="li" fill="#93c5fd">7 exercises planned</text>
+    <text x="626" y="380" class="li" fill="#93c5fd">7 exercises · 11 interview Qs</text>
 
     <!-- Week 4 -->
     <rect x="895" y="150" width="265" height="250" rx="14" fill="#1e3a8a"/>
     <rect x="895" y="150" width="265" height="36" rx="14" fill="#3b82f6"/>
     <rect x="895" y="172" width="265" height="14" fill="#3b82f6"/>
     <text x="911" y="174" class="wk">WEEK 04</text>
-    <rect x="1070" y="160" width="76" height="18" rx="9" fill="#1e293b"/><text x="1080" y="173" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <rect x="1080" y="160" width="66" height="18" rx="9" fill="#052e16"/><text x="1091" y="173" class="badge" fill="#86efac">READY</text>
     <text x="911" y="218" class="ct">Window Functions</text>
     <text x="911" y="248" class="li">• OVER, PARTITION BY, frames</text>
     <text x="911" y="272" class="li">• ROW_NUMBER, RANK, LAG/LEAD</text>
     <text x="911" y="296" class="li">• Running totals, moving avgs</text>
     <text x="911" y="320" class="li">• Gaps and islands, top-N</text>
     <text x="911" y="344" class="li">• Pivots, ROLLUP, CUBE</text>
-    <text x="911" y="380" class="li" fill="#93c5fd">7 exercises planned</text>
+    <text x="911" y="380" class="li" fill="#93c5fd">7 exercises · 11 interview Qs</text>
   </g>
 
   <!-- Row 2 -->
@@ -109,28 +109,28 @@
     <rect x="40" y="440" width="265" height="36" rx="14" fill="#a855f7"/>
     <rect x="40" y="462" width="265" height="14" fill="#a855f7"/>
     <text x="56" y="464" class="wk">WEEK 05</text>
-    <rect x="215" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="225" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <rect x="225" y="450" width="66" height="18" rx="9" fill="#052e16"/><text x="236" y="463" class="badge" fill="#86efac">READY</text>
     <text x="56" y="508" class="ct">Database Design</text>
     <text x="56" y="538" class="li">• ER modelling, cardinality</text>
     <text x="56" y="562" class="li">• 1NF to BCNF, denormalising</text>
     <text x="56" y="586" class="li">• Keys: identity vs UUID</text>
     <text x="56" y="610" class="li">• Constraints as business rules</text>
     <text x="56" y="634" class="li">• Zero-downtime migrations</text>
-    <text x="56" y="670" class="li" fill="#d8b4fe">7 exercises planned</text>
+    <text x="56" y="670" class="li" fill="#d8b4fe">7 exercises · 22 interview Qs</text>
 
     <!-- Week 6 -->
     <rect x="325" y="440" width="265" height="250" rx="14" fill="#581c87"/>
     <rect x="325" y="440" width="265" height="36" rx="14" fill="#a855f7"/>
     <rect x="325" y="462" width="265" height="14" fill="#a855f7"/>
     <text x="341" y="464" class="wk">WEEK 06</text>
-    <rect x="500" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="510" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <rect x="510" y="450" width="66" height="18" rx="9" fill="#052e16"/><text x="521" y="463" class="badge" fill="#86efac">READY</text>
     <text x="341" y="508" class="ct">Indexing &amp; Performance</text>
     <text x="341" y="538" class="li">• B-trees, composite indexes</text>
     <text x="341" y="562" class="li">• EXPLAIN ANALYZE, buffers</text>
     <text x="341" y="586" class="li">• SARGability, statistics</text>
     <text x="341" y="610" class="li">• GIN, GiST, BRIN, partial</text>
     <text x="341" y="634" class="li">• Keyset pagination, N+1</text>
-    <text x="341" y="670" class="li" fill="#d8b4fe">7 exercises planned</text>
+    <text x="341" y="670" class="li" fill="#d8b4fe">7 exercises · 22 interview Qs</text>
 
     <!-- Week 7 -->
     <rect x="610" y="440" width="265" height="250" rx="14" fill="#7c2d12"/>
