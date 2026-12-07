@@ -40,6 +40,7 @@ test('parseExercisesReadme handles tables, lettered tasks with starters, titled 
     '| # | Task | Expected |',
     '| --- | --- | --- |',
     '| 1.1 | Show `x`. | 6 rows |',
+    '| 1.2 | Join with `\\|`. | 1 row |',
     '',
     '## Exercise 6 - Debug',
     '**A.** "Broken thing." *(3 rows)*',
@@ -60,6 +61,10 @@ test('parseExercisesReadme handles tables, lettered tasks with starters, titled 
   assert.deepEqual(
     { prompt: tasks.get('1.1').prompt, expected: tasks.get('1.1').expected },
     { prompt: 'Show `x`.', expected: '6 rows' },
+  );
+  assert.deepEqual(
+    { prompt: tasks.get('1.2').prompt, expected: tasks.get('1.2').expected },
+    { prompt: 'Join with `|`.', expected: '1 row' },
   );
   assert.equal(tasks.get('6.A').starter, 'SELECT bad;');
   assert.equal(tasks.get('6.1').prompt, 'Leaderboard. List every rep.');

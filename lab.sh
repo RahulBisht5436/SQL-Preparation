@@ -41,7 +41,8 @@ Usage: ./lab.sh <command>
   open               open the lab in your browser
   down               stop everything (your data is kept)
   status | logs      container status / follow the lab logs
-  psql               open a psql shell on the practice database
+  psql               open a psql shell on the practice database (as postgres)
+  session            open a psql shell as the learner (Week 07 uses two at once)
   reset              restore the original ShopSphere data (fast, keeps containers running)
   wipe               stop and delete the data volume (next "up" reloads from scratch)
   bigdata            build the Week 06 performance dataset (schema perf, ~3 million rows)
@@ -62,6 +63,7 @@ case "$cmd" in
   status)   compose ps ;;
   logs)     compose logs -f --tail 100 lab ;;
   psql)     docker exec -it sql-practice-db psql -U postgres -d sql_practice ;;
+  session)  docker exec -it sql-practice-db psql -U learner -d sql_practice ;;
   reset)    lab_cli reset ;;
   wipe)     compose down -v && echo 'Data volume removed. Run ./lab.sh up to start fresh.' ;;
   bigdata)

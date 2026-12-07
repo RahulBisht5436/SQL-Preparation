@@ -39,8 +39,7 @@
     <rect x="390" y="0" width="14" height="14" rx="3" fill="#f97316"/><text x="412" y="12" class="lg">Senior / Architect</text>
     <rect x="590" y="0" width="56" height="16" rx="8" fill="#22c55e"/><text x="600" y="12" class="badge" fill="#052e16">READY</text>
     <text x="654" y="12" class="lg">full content</text>
-    <rect x="750" y="0" width="70" height="16" rx="8" fill="#334155" stroke="#64748b"/><text x="759" y="12" class="badge" fill="#cbd5e1">OUTLINE</text>
-    <text x="828" y="12" class="lg">topics and resources planned</text>
+    <text x="760" y="12" class="lg">All 8 weeks ready · built-in SQL Lab</text>
   </g>
 
   <!-- Row 1 -->
@@ -137,28 +136,28 @@
     <rect x="610" y="440" width="265" height="36" rx="14" fill="#f97316"/>
     <rect x="610" y="462" width="265" height="14" fill="#f97316"/>
     <text x="626" y="464" class="wk">WEEK 07</text>
-    <rect x="785" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="795" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <rect x="795" y="450" width="66" height="18" rx="9" fill="#052e16"/><text x="806" y="463" class="badge" fill="#86efac">READY</text>
     <text x="626" y="508" class="ct">Transactions &amp; Locks</text>
     <text x="626" y="538" class="li">• ACID, isolation levels</text>
     <text x="626" y="562" class="li">• Anomalies, lost updates</text>
     <text x="626" y="586" class="li">• MVCC and VACUUM</text>
     <text x="626" y="610" class="li">• Deadlocks, SKIP LOCKED</text>
     <text x="626" y="634" class="li">• Idempotency, retries</text>
-    <text x="626" y="670" class="li" fill="#fdba74">7 exercises planned</text>
+    <text x="626" y="670" class="li" fill="#fdba74">7 exercises · 23 interview Qs</text>
 
     <!-- Week 8 -->
     <rect x="895" y="440" width="265" height="250" rx="14" fill="#7c2d12"/>
     <rect x="895" y="440" width="265" height="36" rx="14" fill="#f97316"/>
     <rect x="895" y="462" width="265" height="14" fill="#f97316"/>
     <text x="911" y="464" class="wk">WEEK 08</text>
-    <rect x="1070" y="450" width="76" height="18" rx="9" fill="#1e293b"/><text x="1080" y="463" class="badge" fill="#cbd5e1">OUTLINE</text>
+    <rect x="1080" y="450" width="66" height="18" rx="9" fill="#052e16"/><text x="1091" y="463" class="badge" fill="#86efac">READY</text>
     <text x="911" y="508" class="ct">Production &amp; Architecture</text>
     <text x="911" y="538" class="li">• Views, procedures, triggers</text>
     <text x="911" y="562" class="li">• Security, roles, RLS</text>
     <text x="911" y="586" class="li">• Partitioning, replication</text>
     <text x="911" y="610" class="li">• Backups, PITR, scaling</text>
     <text x="911" y="634" class="li">• Capstone + system design</text>
-    <text x="911" y="670" class="li" fill="#fdba74">Capstone project planned</text>
+    <text x="911" y="670" class="li" fill="#fdba74">7 exercises + capstone · 24 Qs</text>
   </g>
 
   <!-- Flow arrows between cards -->

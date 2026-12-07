@@ -2,8 +2,8 @@
 -- 7.1 and 7.2 are auto-checked on ShopSphere (public). 7.3-7.5 run on perf and are not auto-checked;
 -- they assume Exercise 3's indexes exist (run that solution first, or create them as shown below).
 -- 7.5 uses REINDEX CONCURRENTLY, so run the perf part with psql, not with the lab's Run button.
--- The pg_stat_statements part is in the explanation: the extension needs a superuser and a server
--- restart (shared_preload_libraries), which the lab deliberately does not give the learner.
+-- The pg_stat_statements part is in the explanation. The lab preloads the extension in the
+-- `extensions` schema; Week 08 Exercise 6 uses it on a pgbench workload.
 
 -- -----------------------------------------------------------------------------
 -- 7.1 The order-history page, without N+1

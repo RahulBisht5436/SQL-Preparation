@@ -87,8 +87,10 @@ index without blocking writes; it cannot run inside a transaction block. Measure
 
 ## Finding the queries in production: pg_stat_statements
 
-The lab cannot run this part: `pg_stat_statements` must be loaded at server start
-(`shared_preload_libraries`) and installed by a superuser. On a real server:
+`pg_stat_statements` must be loaded at server start (`shared_preload_libraries`) and installed by a
+superuser. The lab does both for you and installs it in the `extensions` schema, so you can run the
+query below as `extensions.pg_stat_statements` (the learner sees the text of its own statements only).
+On your own server:
 
 ```sql
 -- postgresql.conf: shared_preload_libraries = 'pg_stat_statements', then restart
@@ -102,7 +104,7 @@ SELECT queryid,
        round(100 * total_exec_time / sum(total_exec_time) OVER (), 1) AS pct_of_total,
        shared_blks_hit + shared_blks_read                         AS buffers,
        left(query, 80)                                            AS query
-FROM   pg_stat_statements
+FROM   extensions.pg_stat_statements   -- plain pg_stat_statements on a default install
 ORDER  BY total_exec_time DESC
 LIMIT  10;
 ```

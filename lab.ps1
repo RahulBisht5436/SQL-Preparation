@@ -7,7 +7,7 @@
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('up', 'down', 'open', 'status', 'logs', 'psql', 'reset', 'wipe', 'bigdata', 'list', 'check', 'selftest', 'test', 'help')]
+    [ValidateSet('up', 'down', 'open', 'status', 'logs', 'psql', 'session', 'reset', 'wipe', 'bigdata', 'list', 'check', 'selftest', 'test', 'help')]
     [string]$Command = 'help',
 
     [Parameter(Position = 1, ValueFromRemainingArguments = $true)]
@@ -64,6 +64,7 @@ switch ($Command) {
     'status'   { Invoke-Compose ps }
     'logs'     { Invoke-Compose logs -f --tail 100 lab }
     'psql'     { & docker exec -it sql-practice-db psql -U postgres -d sql_practice; exit $LASTEXITCODE }
+    'session'  { & docker exec -it sql-practice-db psql -U learner -d sql_practice; exit $LASTEXITCODE }
     'reset'    { Invoke-LabCli reset }
     'wipe'     { Invoke-Compose down -v; Write-Host 'Data volume removed. Run .\lab.ps1 up to start fresh.' }
     'bigdata' {
@@ -95,7 +96,8 @@ Usage: .\lab.ps1 <command>
   open               open the lab in your browser
   down               stop everything (your data is kept)
   status | logs      container status / follow the lab logs
-  psql               open a psql shell on the practice database
+  psql               open a psql shell on the practice database (as postgres)
+  session            open a psql shell as the learner (Week 07 uses two at once)
   reset              restore the original ShopSphere data (fast, keeps containers running)
   wipe               stop and delete the data volume (next "up" reloads from scratch)
   bigdata            build the Week 06 performance dataset (schema perf, ~3 million rows)

@@ -5,13 +5,16 @@ fictional online electronics and home-goods store with its own staff. It is deli
 (about 200 rows in total) so that you can check any answer by eye, and deliberately *dirty* in a few
 places so that the classic SQL traps actually bite.
 
-Two additions serve later weeks:
+Later weeks add their own data:
 
 - **`legacy_orders`** (17 rows, Week 05): a flat export from the store's old system, with planted
   anomalies to find and normalise. It is part of the normal scripts.
 - **The `perf` schema** (about 3 million rows, Week 06): a generated, deterministic copy of
   ShopSphere at scale, for measuring query plans. It is built on demand, not loaded by default. See
   [The large dataset](#the-large-dataset-perf).
+- **The `txn` and `mkt` schemas** (Weeks 07 and 08): small practice schemas for concurrency, security,
+  partitioning and backups, each built by its week's `setup.sql`. See
+  [Practice schemas for Weeks 07 and 08](#practice-schemas-for-weeks-07-and-08).
 
 ## Load it
 
@@ -167,6 +170,23 @@ root:
 - **Owned by the learner role**, so the lab can create indexes and statistics on it.
 - **Survives Reset database**, which rebuilds only `public`. Remove it with
   `DROP SCHEMA perf CASCADE;`.
+
+## Practice schemas for Weeks 07 and 08
+
+Races, roles and restores need data you can break and rebuild in a second, so Weeks 07 and 08 each
+build a small schema of their own. Neither depends on `public`, and **Reset database** does not touch
+them: run the week's `setup.sql` again to start over.
+
+| Schema | Built by | Contents | Used for |
+| --- | --- | --- | --- |
+| `txn` | [week-07 setup.sql](../week-07-transactions-and-concurrency/setup.sql) | 5 bank accounts (total `2000.00`), 3 warehouses of stock, an on-call rota, a 1,000-job queue | Anomalies, isolation levels, locks, deadlocks, job queues, idempotent checkout |
+| `mkt` | [week-08 setup.sql](../week-08-production-sql-and-architecture/setup.sql) | A marketplace: 3 sellers (with bank details), 8 customers, 12 listings, 30,000 orders in 2024 | Views, functions, triggers, roles, SQL injection, row-level security, backup and restore |
+| `market` | [week-08 capstone.sql](../week-08-production-sql-and-architecture/solutions/exercise-07/capstone.sql) | 20 sellers, 5,000 customers, 400 listings, 300,000 orders in monthly partitions, a star schema | The Week 08 capstone |
+
+Week 08's `setup.sql` is a full reset: it also drops the extra schemas its exercises create
+(`mkt_reporting`, `mkt_recovery`, `mkt_live`) and restores the default privileges that Exercise 3
+changes. The generated values (amounts, dates, statuses) are deterministic, so the numbers in the
+solutions are reproducible.
 
 ## Dialect note
 

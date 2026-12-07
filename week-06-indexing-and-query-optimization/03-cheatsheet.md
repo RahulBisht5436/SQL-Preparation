@@ -130,9 +130,9 @@ WHERE  contype = 'f'
 SELECT relname, pg_size_pretty(pg_relation_size(oid)) AS table, pg_size_pretty(pg_indexes_size(oid)) AS indexes
 FROM   pg_class WHERE relkind = 'r' AND relnamespace = 'perf'::regnamespace;
 
--- the most expensive statements (needs pg_stat_statements)
+-- the most expensive statements (needs pg_stat_statements; the lab installs it in schema `extensions`)
 SELECT calls, round(total_exec_time) AS total_ms, round(mean_exec_time::numeric, 2) AS mean_ms, left(query, 60)
-FROM   pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;
+FROM   extensions.pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;
 ```
 
 ## Planner cost settings (defaults)

@@ -87,6 +87,14 @@ function skipBlank(lines, i) {
   return i;
 }
 
+// GitHub-flavoured Markdown: `\|` is a literal pipe inside a cell, not a column separator.
+function splitTableRow(line) {
+  return line
+    .split(/(?<!\\)\|/)
+    .slice(1, -1)
+    .map((c) => c.trim().replace(/\\\|/g, '|'));
+}
+
 /** Reads exercise titles and task prompts from an exercises README. */
 function parseExercisesReadme(markdown) {
   const lines = markdown.split(/\r?\n/);
@@ -114,7 +122,7 @@ function parseExercisesReadme(markdown) {
 
     // Table row: | 1.2 | task | expected |
     if (line.startsWith('|')) {
-      const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+      const cells = splitTableRow(line);
       if (cells.length >= 3 && /^\d+\.\d+$/.test(cells[0])) {
         setTask(cells[0], { prompt: cells[1], expected: cells[2] });
       }

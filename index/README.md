@@ -56,12 +56,11 @@ timeline
 | 04 | [Window Functions and Analytics](../week-04-window-functions-and-analytics/README.md) | Intermediate | **Ready** |
 | 05 | [Database Design and Normalisation](../week-05-database-design-and-normalization/README.md) | Advanced | **Ready** |
 | 06 | [Indexing and Query Optimisation](../week-06-indexing-and-query-optimization/README.md) | Advanced | **Ready** |
-| 07 | [Transactions and Concurrency](../week-07-transactions-and-concurrency/README.md) | Senior | Outline |
-| 08 | [Production SQL and Architecture](../week-08-production-sql-and-architecture/README.md) | Senior / Architect | Outline |
+| 07 | [Transactions and Concurrency](../week-07-transactions-and-concurrency/README.md) | Senior | **Ready** |
+| 08 | [Production SQL and Architecture](../week-08-production-sql-and-architecture/README.md) | Senior / Architect | **Ready** |
 
 **Ready** means the week has its full concepts file, resources, cheatsheet, conceptual practice,
-exercises, verified solutions and interview questions. **Outline** means the topics, planned exercises,
-interview themes and starter resources are defined, and the full material is still to come.
+exercises, verified solutions and interview questions. All eight weeks are ready.
 
 ## 2. Topic map
 
@@ -224,7 +223,8 @@ Every exercise uses **ShopSphere**: a small, hand-written e-commerce and HR data
 traps (NULLs, split payments, refunds, a late-night order on 31 December, an employee who earns more than
 their manager). It is small enough to verify answers by eye. Week 05 adds `legacy_orders`, a messy
 export to normalise, and Week 06 generates `perf`, a deterministic million-order copy for measuring
-query plans.
+query plans. Week 07 races on `txn` (accounts, stock and a job queue), and Week 08 uses `mkt`, a
+three-seller marketplace, before the capstone builds `market` with 300,000 orders.
 
 ```mermaid
 erDiagram
@@ -327,8 +327,8 @@ SQL-Preparation/
 ├── week-04-window-functions-and-analytics/        READY (same layout)
 ├── week-05-database-design-and-normalization/     READY (same layout)
 ├── week-06-indexing-and-query-optimization/       READY (same layout)
-├── week-07-transactions-and-concurrency/          Outline
-└── week-08-production-sql-and-architecture/       Outline
+├── week-07-transactions-and-concurrency/          READY (same layout, plus setup.sql and load/)
+└── week-08-production-sql-and-architecture/       READY (same layout, plus setup.sql, load/ and the capstone)
 ```
 
 ## 10. Other files in this folder

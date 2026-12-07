@@ -65,6 +65,8 @@ Expected output: `30`.
 | Stop (keeps data) | `.\lab.ps1 down` |
 | Reset to the original data | **Reset database** in the lab, or `.\lab.ps1 reset` |
 | Build the Week 06 large dataset (`perf`, 3 million rows) | `.\lab.ps1 bigdata` |
+| Open a terminal session as the learner (Weeks 07 and 08) | `.\lab.ps1 session` |
+| Open a terminal session as the learner (Weeks 07 and 08) | `.\lab.ps1 session` |
 | Delete everything and start from scratch | `.\lab.ps1 wipe`, then `.\lab.ps1 up` |
 | Use different ports | Copy `.env.example` to `.env` and set `PG_PORT` / `LAB_PORT` |
 

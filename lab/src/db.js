@@ -6,6 +6,7 @@
 // - learner (non-superuser): runs every learner query. Owns the ShopSphere tables, so DDL, DML and
 //   indexes work, but it cannot read server files, run programs (COPY ... PROGRAM) or change server settings.
 // - admin (the postgres superuser): used only to bootstrap the learner role and to reset the database.
+// The two NOLOGIN practice roles (PRACTICE_ROLES) are never used to connect.
 //
 // Every request opens its own connection and closes it, so session state (SET, open transactions,
 // temp tables) never leaks between runs. PostgreSQL rolls back anything left uncommitted on disconnect.
@@ -176,6 +177,11 @@ async function ping() {
   }
 }
 
+// Week 08 practises GRANT, REVOKE and row-level security as a non-owner. The learner cannot create
+// roles, so the lab provides these: they cannot log in, start with no privileges, and the learner can
+// only SET ROLE to them, so they never hold more than the learner itself chose to grant them.
+const PRACTICE_ROLES = ['shop_app', 'shop_analyst'];
+
 function grantStatements(client) {
   const role = client.escapeIdentifier(config.learner.user);
   const db = client.escapeIdentifier(config.db.database);
@@ -198,6 +204,15 @@ async function bootstrap() {
       + `CONNECTION LIMIT 20 PASSWORD ${client.escapeLiteral(config.learner.password)}`,
     );
     for (const stmt of grantStatements(client)) await client.query(stmt);
+    for (const name of PRACTICE_ROLES) {
+      const practiceRole = client.escapeIdentifier(name);
+      const found = await client.query('SELECT 1 FROM pg_roles WHERE rolname = $1', [name]);
+      if (found.rowCount === 0) await client.query(`CREATE ROLE ${practiceRole}`);
+      await client.query(
+        `ALTER ROLE ${practiceRole} WITH NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS`,
+      );
+      await client.query(`GRANT ${practiceRole} TO ${role}`);
+    }
     const { rows } = await client.query(
       `SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tableowner <> $1`,
       [config.learner.user],
@@ -205,7 +220,22 @@ async function bootstrap() {
     for (const { tablename } of rows) {
       await client.query(`ALTER TABLE public.${client.escapeIdentifier(tablename)} OWNER TO ${role}`);
     }
+    await installStatStatements(client, role);
   });
+}
+
+// pg_stat_statements is untrusted, so the admin installs it. Non-superusers see the query text of their
+// own statements only. Optional: the lab still starts if the server was not started with the library.
+async function installStatStatements(client, role) {
+  try {
+    await client.query(`CREATE SCHEMA IF NOT EXISTS extensions AUTHORIZATION ${role}`);
+    await client.query('CREATE EXTENSION IF NOT EXISTS pg_stat_statements WITH SCHEMA extensions');
+    await client.query(
+      `GRANT EXECUTE ON FUNCTION extensions.pg_stat_statements_reset(oid, oid, bigint, boolean) TO ${role}`,
+    );
+  } catch (err) {
+    console.warn(`pg_stat_statements not installed: ${err.message}`);
+  }
 }
 
 /** Restores the original ShopSphere data from datasets/*.sql. Drops everything else in the public schema. */

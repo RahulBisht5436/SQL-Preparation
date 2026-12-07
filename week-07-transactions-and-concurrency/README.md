@@ -3,92 +3,144 @@
 > From "it works when I test it" to "it stays correct when a thousand users hit it at once, and I can
 > explain exactly which anomalies my isolation level allows."
 
-> **Status: outline.** The full concepts file, exercises and solutions will follow the format of
-> Weeks 01 and 02. Most exercises this week use **two terminal sessions at once** to reproduce real
-> race conditions.
+## Who this week is for
+
+Anyone who has finished Week 06. Every bug this week is invisible when one person clicks one button,
+so you will reproduce each one with **two terminal sessions at once**, then measure it under load with
+`pgbench`. If you already write transactional code at work, skim Part 1 of `01-concepts.md`, read Parts
+3, 5 and 6 carefully (MVCC, queues, and consistency beyond one transaction), and start with Exercises
+3, 6 and 7.
 
 ## Learning outcomes
 
+By the end of this week you should be able to:
+
 1. Explain **ACID** precisely: what atomicity, consistency, isolation and durability each guarantee, and
    what they do not.
-2. Name the concurrency anomalies (dirty read, non-repeatable read, phantom read, lost update, write
-   skew, read skew) and reproduce each one.
-3. Explain the four SQL isolation levels, and what PostgreSQL, MySQL and SQL Server actually implement at
-   each level.
-4. Describe **MVCC**: row versions, snapshots, and why readers do not block writers.
-5. Use row locks (`SELECT ... FOR UPDATE`, `FOR SHARE`, `NOWAIT`, `SKIP LOCKED`) and understand table-level
-   lock modes.
-6. Diagnose and prevent deadlocks.
-7. Choose between pessimistic locking, optimistic concurrency (version columns) and `SERIALIZABLE` with
-   retries.
-8. Design idempotent operations and safe retry logic.
+2. Name the concurrency anomalies (dirty read, non-repeatable read, phantom read, lost update, read
+   skew, write skew) and reproduce each one in two sessions.
+3. Explain the four SQL isolation levels, what PostgreSQL actually does at each one, and how MySQL and
+   SQL Server differ.
+4. Describe **MVCC**: row versions, `xmin` and `xmax`, snapshots, why readers do not block writers, and
+   why a long transaction makes tables bloat.
+5. Fix a lost update four ways (an atomic statement, `SELECT ... FOR UPDATE`, a version column,
+   `REPEATABLE READ` with retries) and choose between them.
+6. Cause, read, diagnose and design away deadlocks; find who is blocking whom; keep DDL from stalling a
+   table.
+7. Build a job queue in SQL with `FOR UPDATE SKIP LOCKED`, with retries, leases and advisory locks.
+8. Design idempotent operations and keep systems consistent without distributed transactions:
+   idempotency keys, the transactional outbox, and sagas.
 
-## Topic outline
+## Time budget
 
-### Level 1 - Foundations
-- The bank transfer: why two `UPDATE`s must succeed or fail together
-- `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT`; autocommit
-- ACID in plain English, then precisely
-- What happens to an open transaction when the connection drops
+Roughly 10 to 12 hours in total. A suggested split:
 
-### Level 2 - Intermediate
-- Anomalies with two-session demonstrations on ShopSphere
-- Isolation levels: Read Uncommitted, Read Committed (the PostgreSQL default), Repeatable Read,
-  Serializable
-- The lost-update problem in "read, modify in application, write back" code
-- Fixes: atomic updates (`SET stock_qty = stock_qty - 1 WHERE stock_qty > 0`), `SELECT ... FOR UPDATE`,
-  optimistic version columns
-- Deadlocks: how they happen, how the database detects them, consistent lock ordering
-- `INSERT ... ON CONFLICT` (upsert) and race-free "get or create"
+- Reading `01-concepts.md`: 3 hours (Parts 1 and 2, then Parts 3 and 4, then Parts 5 and 6)
+- Videos from `02-resources.md`: 60 to 90 minutes
+- Exercises 1 to 7: 5 hours (the two-session exercises go faster than they look; the load tests take
+  seconds each)
+- Conceptual practice and interview questions: 90 minutes
 
-### Level 3 - Advanced and senior
-- MVCC internals in PostgreSQL: `xmin`/`xmax`, snapshots, dead tuples, `VACUUM`, transaction ID
-  wraparound
-- MVCC differences: PostgreSQL vs MySQL InnoDB (undo logs, gap locks, next-key locks) vs SQL Server
-  (locking by default, optional snapshot isolation)
-- Write skew and Serializable Snapshot Isolation (SSI); designing retry loops for serialization failures
-- Job queues in SQL with `FOR UPDATE SKIP LOCKED`
-- Advisory locks
-- Long-running transactions: how they block `VACUUM`, cause bloat, and hold locks that stall DDL
-- Lock-queue pile-ups during migrations, and `lock_timeout` / `statement_timeout`
-- Idempotency keys for payment APIs; exactly-once effects over at-least-once delivery
-- Distributed transactions: why two-phase commit is rarely the answer; sagas and the outbox pattern
+## Prerequisites
 
-## Planned exercises
+- Weeks 01 to 06 completed. Exercise 7 reuses window functions (Week 04), constraints and functions
+  (Week 05) and partial indexes (Week 06).
+- The SQL Lab running. This week's races run on a small practice schema, `txn` (five bank accounts,
+  three warehouses, an on-call rota and a 1,000-job queue), built in under a second and rebuilt the
+  same way whenever you want to start over:
 
-| # | Exercise | Focus |
-| --- | --- | --- |
-| 1 | Atomic transfers | Move stock between warehouses; force a failure halfway; prove atomicity |
-| 2 | Reproduce the anomalies | Two sessions: non-repeatable read, phantom, lost update |
-| 3 | Isolation levels | Run the same race under each level and record what changes |
-| 4 | Fix the lost update | Atomic update vs `FOR UPDATE` vs version column; compare behaviour under load |
-| 5 | Deadlock lab | Cause a deadlock, read the error and the log, fix it with lock ordering |
-| 6 | Job queue | Build a worker queue with `SKIP LOCKED`; run several workers at once |
-| 7 | Mini-capstone | Design a concurrency-safe checkout: stock reservation, payment, idempotent retries |
+  ```powershell
+  Get-Content week-07-transactions-and-concurrency/setup.sql -Raw | docker exec -i sql-practice-db psql -U learner -d sql_practice
+  ```
 
-## Planned interview questions
+  ```bash
+  docker exec -i sql-practice-db psql -U learner -d sql_practice < week-07-transactions-and-concurrency/setup.sql
+  ```
 
-- Explain ACID
-- What are isolation levels, and which anomalies does each prevent?
-- What is a deadlock, and how do you prevent one?
-- Optimistic vs pessimistic locking
-- Senior: how does MVCC work, and what does `VACUUM` do?
-- Senior: two users buy the last item at the same moment; walk through every way to make that safe
-- Staff: consistency across microservices without distributed transactions
+  **Reset database** does not touch `txn`, and `txn` does not depend on `public`.
+- Two terminal windows, each with a learner session:
 
-## Starter resources
+  ```powershell
+  .\lab.ps1 session      # Windows
+  ./lab.sh session       # macOS / Linux
+  ```
 
-| Resource | Type | Link |
-| --- | --- | --- |
-| Relational Database ACID Transactions (Explained by Example) - Hussein Nasser | Video | https://www.youtube.com/watch?v=pomxJOFVcQs |
-| "Transactions: myths, surprises and opportunities" - Martin Kleppmann (Strange Loop) | Talk | https://www.youtube.com/watch?v=5ZjhNTM8XU8 |
-| PostgreSQL docs: transaction isolation | Docs | https://www.postgresql.org/docs/current/transaction-iso.html |
-| PostgreSQL docs: explicit locking | Docs | https://www.postgresql.org/docs/current/explicit-locking.html |
-| PostgreSQL docs: concurrency control (MVCC) | Docs | https://www.postgresql.org/docs/current/mvcc.html |
-| PostgreSQL docs: routine vacuuming | Docs | https://www.postgresql.org/docs/current/routine-vacuuming.html |
-| *Designing Data-Intensive Applications*, chapter 7 (Transactions) | Book | O'Reilly |
+- `pgbench`, PostgreSQL's load generator. It ships in the database container; nothing to install.
+
+## Files in this folder
+
+| File | What it is for |
+| --- | --- |
+| [01-concepts.md](01-concepts.md) | Transactions and ACID, the anomalies, isolation levels and MVCC, locks and deadlocks, queues, and consistency across services. |
+| [02-resources.md](02-resources.md) | Verified video lectures, documentation, articles and books. |
+| [03-cheatsheet.md](03-cheatsheet.md) | Transaction syntax, the anomaly table, lock recipes, diagnostic queries and dialect differences. |
+| [04-conceptual-practice.md](04-conceptual-practice.md) | Concept checks, "what does session A see?" puzzles and design questions with hidden answers. |
+| [interview-questions.md](interview-questions.md) | Interview questions at three levels, including a live design round. |
+| [setup.sql](setup.sql) | Builds the `txn` practice schema. |
+| [load/](load/) | `pgbench` scripts with the bugs in them, for Exercises 4 to 7. |
+| [exercises/](exercises/) | Seven exercises, from an atomic transfer to a checkout that cannot oversell. |
+| [solutions/](solutions/) | Runnable solutions, two-session timelines with real output, measured load tests, and explanations. |
+
+## Suggested order
+
+1. Read Part 1 of `01-concepts.md` (transactions and ACID), then do Exercise 1.
+2. Read Part 2 (the anomalies), then do Exercise 2.
+3. Read Part 3 (isolation levels and MVCC), then do Exercise 3.
+4. Read Part 4 (fixing races: atomic statements, locks, deadlocks), then do Exercises 4 and 5.
+5. Read Part 5 (queues and advisory locks), then do Exercise 6.
+6. Read Part 6 (beyond one transaction), then do Exercise 7.
+7. Compare against `solutions/`, then self-test with `04-conceptual-practice.md` and
+   `interview-questions.md`.
+
+## How this week is graded
+
+A race condition does not show up in one result set, so result checking cannot grade most of this week.
+It mixes two kinds of task:
+
+- **Auto-checked queries** (6 tasks) on ShopSphere: a payment reconciliation and its control totals, the
+  global lock order for checkouts, the health of the fulfilment queue, and first-come-first-served stock
+  allocation. Check them in the lab as usual.
+- **Acceptance criteria** for everything else: an invariant that must hold afterwards
+  (`SUM(balance) = 2000.00`, "each job ran exactly once", "stock is 0 and there are exactly 10 orders"),
+  the error you must see and explain, or a pgbench result table to compare with the solutions.
+
+## Completion checklist
+
+Tick these off honestly before moving to Week 08.
+
+- [ ] I can explain each letter of ACID, and why "consistency" is mostly the application's job.
+- [ ] I know what `ERROR: current transaction is aborted` means and how savepoints help.
+- [ ] I have reproduced a non-repeatable read, a phantom, a lost update and read skew in two sessions.
+- [ ] I can fill in the anomaly-by-isolation-level table for PostgreSQL from memory, and say where MySQL differs.
+- [ ] I have seen a serialization failure (SQLSTATE `40001`) and know the application must retry the whole transaction.
+- [ ] I can explain write skew, and fix it without `SERIALIZABLE`.
+- [ ] I can explain `xmin`, `xmax` and why a transaction left open for an hour bloats every busy table.
+- [ ] I write stock changes as one conditional `UPDATE`, not read-modify-write.
+- [ ] I can choose between pessimistic locking, optimistic versioning and `SERIALIZABLE`, for a given case.
+- [ ] I can find the blocking session with `pg_blocking_pids`, and I set `lock_timeout` before DDL.
+- [ ] I prevent deadlocks by locking rows in one global order.
+- [ ] I can build a job queue with `SKIP LOCKED` and explain why plain `FOR UPDATE` serialises the workers.
+- [ ] I can design an idempotent API endpoint, and explain the outbox pattern and why two-phase commit is rarely used.
+- [ ] I can answer every Level 1 question in `interview-questions.md` out loud, without notes.
+
+## Common traps this week
+
+- Read the stock, subtract in the application, write the number back.
+- Assuming the database's default isolation level is `SERIALIZABLE`, or that `REPEATABLE READ` means
+  the same thing in every database.
+- Catching a serialization failure and retrying only the failed statement instead of the whole
+  transaction.
+- Leaving a transaction open across an HTTP call, a user think-time or a `sleep`.
+- `idle in transaction` sessions from a connection pool that never commits.
+- Locking rows in whatever order the request lists them.
+- `ALTER TABLE` on a busy table without `lock_timeout`.
+- A job queue built from `SELECT ... LIMIT 1` then `UPDATE`, without a lock.
+- Retrying a payment call without an idempotency key.
+- Publishing a message inside a transaction that may still roll back, or after a commit that may never
+  be followed by the publish.
 
 ---
 
-Previous: [Week 06](../week-06-indexing-and-query-optimization/README.md) | Up: [Course index](../index/README.md) |
+Previous: [Week 06 - Indexing and Query Optimisation](../week-06-indexing-and-query-optimization/README.md) |
+Up: [Course index](../index/README.md) |
 Next: [Week 08 - Production SQL and Architecture](../week-08-production-sql-and-architecture/README.md)

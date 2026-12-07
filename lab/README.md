@@ -113,10 +113,14 @@ The lab executes arbitrary SQL that you type, so it is built to contain it:
 - **Least privilege in the database.** Your queries run as `learner`, a role that owns the practice
   tables but is *not* a superuser. It can create tables and indexes and change data. Since Week 05 it
   can also create its own schemas and install **trusted** extensions such as `btree_gist` and `pg_trgm`
-  (`GRANT CREATE ON DATABASE`); untrusted extensions, such as `pg_stat_statements`, still need a
-  superuser. It cannot read server files (`pg_read_file`), run programs (`COPY ... TO PROGRAM`), change
-  server settings or create roles. The `postgres` superuser is used only to create that role and to
-  reset the data.
+  (`GRANT CREATE ON DATABASE`); other extensions still need a superuser. It cannot read server files
+  (`pg_read_file`), run programs (`COPY ... TO PROGRAM`), change server settings or create roles. The
+  `postgres` superuser is used only to create that role, to install `pg_stat_statements` (Week 08; the
+  learner may read its view and reset its own statistics) and to reset the data.
+- **Practice roles.** Weeks 07 and 08 need more than one role, so the lab creates `shop_app` and
+  `shop_analyst`: they cannot log in, start with no privileges and cannot bypass row-level security. The
+  learner is a member of both, so it can `SET ROLE` to them; they only ever hold what the learner grants
+  them.
 - **Isolation.** Every run uses a fresh connection, so `SET`s, temp tables and open transactions never
   leak between runs. Checks run in a `READ ONLY` transaction that is always rolled back, and through the
   extended query protocol, which accepts exactly one statement.
@@ -138,6 +142,7 @@ The lab executes arbitrary SQL that you type, so it is built to contain it:
 | `.\lab.ps1 reset` | `./lab.sh reset` | Restore the original data (seconds; containers keep running). Rebuilds the `public` schema only |
 | `.\lab.ps1 bigdata` | `./lab.sh bigdata` | Build or rebuild the Week 06 `perf` schema (3 million rows, about 10 seconds), as the learner |
 | `.\lab.ps1 wipe` | `./lab.sh wipe` | Stop and delete the data volume; the next `up` starts from scratch |
+| `.\lab.ps1 session` | `./lab.sh session` | psql shell as the learner: for Weeks 07 and 08, which need several sessions, roles and `\timing` |
 | `.\lab.ps1 psql` | `./lab.sh psql` | psql shell as `postgres` |
 | `.\lab.ps1 check <file>` | `./lab.sh check <file>` | Grade an answers file |
 | `.\lab.ps1 list [week]` | `./lab.sh list [week]` | List auto-checked tasks |
@@ -225,6 +230,9 @@ passwords. `npm test` runs the unit tests.
 | `relation "..." does not exist` after a reset | A reset removes everything you created in `public`. Re-run your `CREATE` statements |
 | `relation "perf.orders" does not exist` | The Week 06 dataset is built on demand: `.\lab.ps1 bigdata` |
 | `permission denied for database sql_practice` when creating a schema or extension | Your lab predates Week 05. Run `.\lab.ps1 up` once to rebuild it; the lab grants the privilege when it starts |
+| `role "shop_app" does not exist` | Your lab predates Week 07. Run `.\lab.ps1 up` once; the lab creates the practice roles when it starts |
+| `relation "extensions.pg_stat_statements" does not exist`, or `pg_stat_statements must be loaded via shared_preload_libraries` | Your lab predates Week 08. Run `.\lab.ps1 up` once: it recreates the database container with the extension preloaded (your data is kept) and the lab installs it |
+| `relation "txn...."` or `"mkt...."` does not exist | Build the week's schema with its `setup.sql` (see the week's README); **Reset database** does not touch it |
 
 ---
 

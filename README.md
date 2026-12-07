@@ -35,11 +35,11 @@ senior engineer's perspective, with hands-on exercises and verified solutions.
 | 04 | [Window Functions and Analytics](week-04-window-functions-and-analytics/README.md) | Rank, compare and accumulate rows; solve analytics puzzles | Ready |
 | 05 | [Database Design and Normalisation](week-05-database-design-and-normalization/README.md) | Design schemas that stay correct and evolve safely | Ready |
 | 06 | [Indexing and Query Optimisation](week-06-indexing-and-query-optimization/README.md) | Read execution plans and make slow queries fast | Ready |
-| 07 | [Transactions and Concurrency](week-07-transactions-and-concurrency/README.md) | Keep data correct under concurrent load | Outline |
-| 08 | [Production SQL and Architecture](week-08-production-sql-and-architecture/README.md) | Secure, scale and operate databases; capstone project | Outline |
+| 07 | [Transactions and Concurrency](week-07-transactions-and-concurrency/README.md) | Keep data correct under concurrent load | Ready |
+| 08 | [Production SQL and Architecture](week-08-production-sql-and-architecture/README.md) | Secure, scale and operate databases; capstone project | Ready |
 
-**Ready** weeks contain the complete material. **Outline** weeks define the topics, planned exercises,
-interview themes and starter resources; their full content will follow the same format.
+Every week contains the complete material: concepts, verified resources, a cheatsheet, conceptual
+practice, exercises with verified solutions, and interview questions.
 
 The full outline, diagrams, study schedule and progress tracker are in the **[course index](index/README.md)**.
 
@@ -87,9 +87,11 @@ run `./lab.sh check my-answers/week-01.sql`. Full details, grading rules and the
 
 **ShopSphere** is a fictional online store with 8 tables: departments, employees (with a manager
 hierarchy), customers (with referrals), a category tree, products, orders, order items and payments
-(including split payments and refunds). Week 05 adds a messy legacy export to normalise, and Week 06
+(including split payments and refunds). Week 05 adds a messy legacy export to normalise, Week 06
 builds a deterministic 3-million-row copy (`./lab.sh bigdata`) so that query plans behave as they do in
-production. Schema, ER diagram and business rules: [datasets/README.md](datasets/README.md).
+production, Week 07 races on a small banking and stock schema (`txn`), and Week 08 secures, partitions
+and backs up a marketplace (`mkt`) before the capstone builds its own (`market`). Schema, ER diagram and
+business rules: [datasets/README.md](datasets/README.md).
 
 ## Who this is for
 
