@@ -1,0 +1,137 @@
+# The ShopSphere practice database
+
+Every exercise in this course runs against one small, hand-written database: **ShopSphere**, a
+fictional online electronics and home-goods store with its own staff. It is deliberately tiny
+(about 200 rows in total) so that you can check any answer by eye, and deliberately *dirty* in a few
+places so that the classic SQL traps actually bite.
+
+## Load it
+
+| Option | Command | Notes |
+| --- | --- | --- |
+| SQL Lab in Docker (recommended) | `.\lab.ps1 up` or `./lab.sh up` from the repository root | Loads both scripts automatically on first start, and adds the browser lab with answer checking at http://localhost:8080 |
+| Existing PostgreSQL | `psql -U postgres -c "CREATE DATABASE sql_practice"` then `psql -U postgres -d sql_practice -f 01-schema.sql -f 02-seed.sql` | PostgreSQL 14 or newer |
+
+Full setup instructions, including GUI clients: [../index/getting-started.md](../index/getting-started.md).
+The lab itself: [../lab/README.md](../lab/README.md).
+
+**Reset to a clean state** at any time (for example after a DML exercise went wrong): click
+**Reset database** in the lab, or run `.\lab.ps1 reset` (`./lab.sh reset`). Both reload these two
+scripts in a few seconds.
+
+## Entity relationship diagram
+
+```mermaid
+erDiagram
+    departments ||--o{ employees : "employs"
+    employees   |o--o{ employees : "manages"
+    employees   |o--o{ orders    : "sells (NULL = online)"
+    customers   ||--o{ orders    : "places"
+    customers   |o--o{ customers : "referred"
+    orders      ||--|{ order_items : "contains"
+    products    ||--o{ order_items : "appears in"
+    categories  |o--o{ products  : "classifies"
+    categories  |o--o{ categories : "parent of"
+    orders      ||--o{ payments  : "paid by"
+
+    departments {
+        int department_id PK
+        varchar name
+        varchar location "nullable"
+    }
+    employees {
+        int employee_id PK
+        varchar first_name
+        varchar last_name
+        varchar email
+        int department_id FK "nullable"
+        int manager_id FK "nullable, self"
+        varchar job_title
+        numeric salary
+        date hire_date
+        numeric commission_pct "nullable"
+    }
+    customers {
+        int customer_id PK
+        varchar first_name
+        varchar last_name
+        varchar email
+        varchar city "nullable"
+        varchar country
+        date signup_date
+        int referred_by_customer_id FK "nullable, self"
+    }
+    categories {
+        int category_id PK
+        varchar name
+        int parent_category_id FK "nullable, self"
+    }
+    products {
+        int product_id PK
+        varchar name
+        int category_id FK "nullable"
+        numeric unit_price
+        numeric unit_cost
+        int stock_qty
+        boolean is_discontinued
+    }
+    orders {
+        int order_id PK
+        int customer_id FK
+        int employee_id FK "nullable"
+        timestamp order_date
+        varchar status
+    }
+    order_items {
+        int order_id PK, FK
+        int product_id PK, FK
+        int quantity
+        numeric unit_price "price at time of sale"
+        numeric discount "0.00 to 0.99"
+    }
+    payments {
+        int payment_id PK
+        int order_id FK
+        numeric amount "negative = refund"
+        varchar method
+        timestamp paid_at
+    }
+```
+
+## Tables at a glance
+
+| Table | Rows | What it models |
+| --- | ---: | --- |
+| `departments` | 6 | Company departments |
+| `employees` | 16 | Staff, with a manager hierarchy (`manager_id` points back into `employees`) |
+| `customers` | 20 | Store customers, some referred by other customers |
+| `categories` | 8 | A two-level category tree (`parent_category_id` points back into `categories`) |
+| `products` | 20 | The catalogue |
+| `orders` | 30 | Order headers, January 2023 to December 2024 |
+| `order_items` | 53 | Order lines. Line revenue = `quantity * unit_price * (1 - discount)` |
+| `payments` | 29 | Payments against orders; split payments and refunds included |
+
+## Business rules worth knowing
+
+- **Revenue** in this course means the sum of order-line revenue for orders whose status is
+  `delivered` or `shipped`, unless an exercise says otherwise. Cancelled, returned and pending orders
+  are excluded.
+- `order_items.unit_price` is the price **when the order was placed**. It can differ from the
+  current `products.unit_price`. Never compute historical revenue from the products table.
+- `orders.employee_id` is the sales rep. `NULL` means the order was placed online with no rep.
+- `employees.commission_pct` only applies to sales staff. `NULL` means "no commission," and you must
+  decide how to treat it in arithmetic.
+
+## Deliberate traps (you will meet all of these)
+
+Without spoiling the exercises: the data contains NULLs in places where `= NULL`, `NOT IN` and
+`COUNT(column)` will mislead you, rows that an `INNER JOIN` silently drops, an order placed late on
+the last day of a year, a customer email with unusual capitalisation, two employees with identical
+salaries, and orders whose items and payments will double-count each other if you join carelessly.
+
+## Dialect note
+
+The scripts use standard SQL wherever possible. PostgreSQL-specific pieces are limited to the data
+types (`NUMERIC`, `BOOLEAN`, `TIMESTAMP`), which translate directly to MySQL (`DECIMAL`, `TINYINT(1)`,
+`DATETIME`) and SQL Server (`DECIMAL`, `BIT`, `DATETIME2`). Each week's cheatsheet lists the dialect
+differences for the syntax introduced that week.

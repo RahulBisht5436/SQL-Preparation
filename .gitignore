@@ -1,0 +1,23 @@
+# Your own practice answers
+my-answers/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Lab dependencies (installed inside the lab image)
+node_modules/
+
+# Database dumps and local data
+*.dump
+*.backup
+pgdata/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
